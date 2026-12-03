@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="260" viewBox="0 0 840 260" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13">
+  <title>How an order triggers: a stop-loss sells when the pool price falls through its level, a take-profit sells when the price rises through its level; between the two nothing happens and nothing is billed</title>
+  <rect width="840" height="260" fill="#10151c"/>
+  <rect x="80" y="40" width="700" height="60" fill="#1f3a2a"/>
+  <rect x="80" y="100" width="700" height="80" fill="#151c26"/>
+  <rect x="80" y="180" width="700" height="50" fill="#3d1f22"/>
+  <line x1="80" y1="100" x2="780" y2="100" stroke="#6fd39a" stroke-dasharray="6 5"/>
+  <line x1="80" y1="180" x2="780" y2="180" stroke="#f07a7a" stroke-dasharray="6 5"/>
+  <text x="90" y="92" fill="#6fd39a">take-profit level: sell when price rises through</text>
+  <text x="90" y="198" fill="#f07a7a">stop-loss level: sell when price falls through</text>
+  <text x="90" y="145" fill="#8a97a8">no cross: no callback, nothing billed</text>
+  <polyline fill="none" stroke="#f2b84b" stroke-width="2.5" points="80,140 150,128 210,150 280,132 350,158 420,146 480,170 540,192"/>
+  <circle cx="530" cy="185" r="7" fill="none" stroke="#f2b84b" stroke-width="2"/>
+  <text x="550" y="222" fill="#e8edf3">crossing → sweep sells the order</text>
+  <text x="20" y="34" fill="#8a97a8">price (token1 per token0)</text>
+  <text x="700" y="250" fill="#8a97a8">time →</text>
+</svg>
