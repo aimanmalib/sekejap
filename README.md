@@ -46,10 +46,10 @@ and deadline in this project uses timestamps, never block counts.
 
 ## Status
 
-Built during the Reactive Omni Buildathon. The scaffold, configuration and offline test gate are in place; the
-contracts, the deployment and the measured loop follow in that order. Every number this README will quote comes
-from `docs/evidence/`, written by the scripts in this repository, so anyone can run them again. Until those files
-exist this README quotes no latency at all.
+Built during the Reactive Omni Buildathon. The contracts, the deployment script and the loop measurer are written and
+tested offline; the live deployment and the measured loops follow. Every number this README will quote comes from
+`docs/evidence/`, written by the scripts in this repository, so anyone can run them again. Until those files exist
+this README quotes no latency at all.
 
 ## Run it
 
@@ -59,7 +59,13 @@ You need [Foundry](https://getfoundry.sh) and Python 3.10 or later (standard lib
 git clone --recurse-submodules https://github.com/aimanmalib/sekejap
 cd sekejap
 bash scripts/gerbang-ujian.sh
+bash scripts/deploy.sh --kering    # print the deployment plan; no network, no key
 ```
+
+With a funded Foundry keystore (`cast wallet import sekejap`), `bash scripts/deploy.sh` deploys both sides
+(idempotent), `python3 scripts/loop.py` runs one stop-loss loop and prints its three transactions, and
+`python3 scripts/measure.py` runs the measured series into `docs/evidence/latency.{json,md}`. How the legs are
+timed: [decision 0004](docs/decisions/0004-deploy-and-latency-scripts.md).
 
 ## Tests
 

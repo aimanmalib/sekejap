@@ -2,14 +2,19 @@
   "_about": "Every address, RPC endpoint and threshold Sekejap reads. Scripts read this file; contracts receive these values as constructor arguments. Testnets only.",
   "_sources": {
     "chains": "Reactive docs (system contract, callback proxies) re-read on-chain by the author's earlier Pelita entry, evidence E-001 (2026-11-16); Lasna system contract = SYSTEM constant in lib/reactive-lib-omni/src/base/AbstractReactive.sol",
-    "sync_topic": "cast keccak \"Sync(uint112,uint112)\" (Uniswap V2 pair event signature)"
+    "sync_topic": "cast keccak \"Sync(uint112,uint112)\" (Uniswap V2 pair event signature)",
+    "topics": "keccak256 of each signature; test/ConfigTopics.t.sol recomputes every entry in Solidity"
   },
   "deployer": {
     "account": "sekejap",
     "address": "0x4Bc8AcBeE5E43fED77F49B566f149A5dFB1d52f0"
   },
   "topics": {
-    "Sync(uint112,uint112)": "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
+    "Sync(uint112,uint112)": "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1",
+    "OrderPlaced(uint256,address,bool,uint8,uint256,uint256,uint16)": "0xd8dcb15c192aa0a55c50a4e60f486e3cbb23138d8f7a5efa5b4748f07b991c8f",
+    "OrderExecuted(uint256,address,uint256,uint256,uint256)": "0x1cd65e6e4f6a6bfcff65064f4e22d514f481a38dcbe4c2ad13ccde1b22e06941",
+    "OrderSkipped(uint256,uint8,uint256)": "0xb959a076fe2f314b3f0963b59d95cde154fd074ef2002defc23e8f5090ac6328",
+    "SweepRequested(uint256,uint256,uint256,uint256,uint256[])": "0xe89e9ecd3ffe067c78052d7693e3fd6742c01d3e3c623732ef14cfe86679b433"
   },
   "chains": {
     "lasna": {
@@ -19,14 +24,17 @@
       "rpc": "https://lasna-rpc.rnk.dev/",
       "system_contract": "0x8888888888888888888888888888888888888888",
       "explorer_tx": "https://lasna.reactscan.net/tx/",
-      "native_symbol": "lREACT"
+      "native_symbol": "lREACT",
+      "get_logs_max_blocks": 1000
     },
     "base-sepolia": {
       "name": "Base Sepolia",
       "chain_id": 84532,
       "reactive": false,
       "rpc": "https://sepolia.base.org",
-      "rpc_fallback": ["https://base-sepolia-rpc.publicnode.com"],
+      "rpc_fallback": [
+        "https://base-sepolia-rpc.publicnode.com"
+      ],
       "callback_proxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
       "callback_gas_limit": 900000,
       "block_seconds": 0.2,
@@ -40,13 +48,25 @@
   "funding": {
     "min_deployer_wei": "50000000000000000",
     "lreact_swap_trial_eth": "0.01",
-    "lreact_swap_eth": "0.03"
+    "lreact_swap_eth": "0.03",
+    "reactive_lreact": "1",
+    "book_eth": "0.002"
   },
   "pool": {
     "token_supply": "1000000000000000000000000",
     "initial_reserve0": "100000000000000000000000",
     "initial_reserve1": "100000000000000000000000",
-    "fee_bps": 30
+    "fee_bps": 30,
+    "tokens": [
+      {
+        "name": "Sekejap Test Alpha",
+        "symbol": "SKA"
+      },
+      {
+        "name": "Sekejap Test Beta",
+        "symbol": "SKB"
+      }
+    ]
   },
   "orders": {
     "max_per_sweep": 8,
@@ -62,6 +82,23 @@
     "min_loops": 10,
     "callback_timeout_s": 180,
     "poll_interval_s": 0.5,
-    "percentiles": [50, 95]
+    "percentiles": [
+      50,
+      95
+    ],
+    "evidence_json": "docs/evidence/latency.json",
+    "evidence_md": "docs/evidence/latency.md"
+  },
+  "user_agent": "sekejap-scripts/1",
+  "verifiers": {
+    "lasna": {
+      "verifier": "sourcify",
+      "link": "https://repo.sourcify.dev/{chain_id}/{address}"
+    },
+    "base-sepolia": {
+      "verifier": "blockscout",
+      "verifier_url": "https://base-sepolia.blockscout.com/api/",
+      "link": "https://base-sepolia.blockscout.com/address/{address}?tab=contract"
+    }
   }
 }
