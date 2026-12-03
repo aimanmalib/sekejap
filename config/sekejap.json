@@ -1,0 +1,65 @@
+{
+  "_about": "Every address, RPC endpoint and threshold Sekejap reads. Scripts read this file; contracts receive these values as constructor arguments. Testnets only.",
+  "_sources": {
+    "chains": "Reactive docs (system contract, callback proxies) re-read on-chain by the author's earlier Pelita entry, evidence E-001 (2026-11-16); Lasna system contract = SYSTEM constant in lib/reactive-lib-omni/src/base/AbstractReactive.sol",
+    "sync_topic": "cast keccak \"Sync(uint112,uint112)\" (Uniswap V2 pair event signature)"
+  },
+  "deployer": {
+    "account": "sekejap",
+    "address": "0x4Bc8AcBeE5E43fED77F49B566f149A5dFB1d52f0"
+  },
+  "topics": {
+    "Sync(uint112,uint112)": "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
+  },
+  "chains": {
+    "lasna": {
+      "name": "Reactive Lasna",
+      "chain_id": 5318007,
+      "reactive": true,
+      "rpc": "https://lasna-rpc.rnk.dev/",
+      "system_contract": "0x8888888888888888888888888888888888888888",
+      "explorer_tx": "https://lasna.reactscan.net/tx/",
+      "native_symbol": "lREACT"
+    },
+    "base-sepolia": {
+      "name": "Base Sepolia",
+      "chain_id": 84532,
+      "reactive": false,
+      "rpc": "https://sepolia.base.org",
+      "rpc_fallback": ["https://base-sepolia-rpc.publicnode.com"],
+      "callback_proxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "callback_gas_limit": 900000,
+      "block_seconds": 0.2,
+      "get_logs_max_blocks": 201,
+      "explorer_tx": "https://base-sepolia.blockscout.com/tx/",
+      "lreact_faucet": "0x2afaFD298b23b62760711756088F75B7409f5967",
+      "lreact_per_eth": 100,
+      "native_symbol": "ETH"
+    }
+  },
+  "funding": {
+    "min_deployer_wei": "50000000000000000",
+    "lreact_swap_trial_eth": "0.01",
+    "lreact_swap_eth": "0.03"
+  },
+  "pool": {
+    "token_supply": "1000000000000000000000000",
+    "initial_reserve0": "100000000000000000000000",
+    "initial_reserve1": "100000000000000000000000",
+    "fee_bps": 30
+  },
+  "orders": {
+    "max_per_sweep": 8,
+    "default_slippage_bps": 100,
+    "demo_amount": "1000000000000000000000",
+    "demo_stop_offset_bps": 200,
+    "demo_push_bps": 400
+  },
+  "measure": {
+    "loops": 20,
+    "min_loops": 10,
+    "callback_timeout_s": 180,
+    "poll_interval_s": 0.5,
+    "percentiles": [50, 95]
+  }
+}
