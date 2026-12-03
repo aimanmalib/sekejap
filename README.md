@@ -5,7 +5,7 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f2b84b" alt="Licence: MIT"></a> <img src="https://img.shields.io/badge/network-testnet%20only-3a4a60" alt="Testnet only"></p>
 
 <p align="center"><b>Stop orders that fire in a moment.</b> · <i>Pesanan henti yang tercetus sekejap.</i><br>
-<a href="#how-it-works">How it works</a> · <a href="#status">Status</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="docs/decisions/">Decisions</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by Aiman Malib · Sasa Teguh</p>
+<a href="#how-it-works">How it works</a> · <a href="#measured-loop">Measured loop</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="docs/decisions/">Decisions</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by Aiman Malib · Sasa Teguh</p>
 
 <p align="center"><img src="docs/media/loop.svg" width="840" alt="The Sekejap loop: a swap on Base Sepolia emits Sync, the reactive contract on Lasna sees the price cross a stop, and a callback sells the order on Base Sepolia"></p>
 
@@ -44,12 +44,49 @@ The measurer records four wall-clock and block timestamps per loop: swap sent, `
 transaction on Lasna, callback mined on Base Sepolia. Base Sepolia now produces a block every 200 ms, so every timer
 and deadline in this project uses timestamps, never block counts.
 
+## Measured loop
+
+<!-- sekejap:measured -->
+⟨pending: scripts/measure.py has not run⟩ complete loops out of ⟨pending: scripts/measure.py has not run⟩ run on Base Sepolia and Reactive Lasna, each from the swap that
+moved the price through an order's level to the callback that sold it. Chain clock (block timestamps, exact to ±1 s):
+
+⟨pending: scripts/measure.py has not run⟩
+
+Full loop as a user waits it, from sending the swap to seeing the sale on the measuring machine: median
+⟨pending: scripts/measure.py has not run⟩, p95 ⟨pending: scripts/measure.py has not run⟩. Every loop with its three transaction hashes:
+[`docs/evidence/latency.md`](docs/evidence/latency.md).
+<!-- /sekejap:measured -->
+
+## Why it needs Reactive Omni
+
+<!-- sekejap:why-omni -->
+Base Sepolia now produces a block every 200 ms. On a chain that fast, most of a stop order's delay is the
+watcher, not the chain: an off-chain bot adds its polling interval, its node round trips and its signing queue, and it
+stops when its server does. Sekejap has no bot. Reactive Network carries the pool's `Sync` log from Base Sepolia to the
+reactive contract on Lasna, and carries the callback from Lasna back to Base Sepolia. Medians by block timestamps:
+swap → reactive transaction ⟨pending: scripts/measure.py has not run⟩, reactive transaction → sale ⟨pending: scripts/measure.py has not run⟩, full
+loop ⟨pending: scripts/measure.py has not run⟩. The reactive side reads only the V2 `Sync` event, so the same contract can watch any V2
+pair the Reactive Network follows, without a server per pool.
+<!-- /sekejap:why-omni -->
+
+## Deployed contracts
+
+<!-- sekejap:contracts -->
+⟨pending: deployments/ is empty until scripts/deploy.sh runs⟩
+<!-- /sekejap:contracts -->
+
+## Transactions showing the full loop
+
+<!-- sekejap:loop-hashes -->
+⟨pending: no complete loop in docs/evidence/latency.json yet⟩
+<!-- /sekejap:loop-hashes -->
+
 ## Status
 
 Built during the Reactive Omni Buildathon. The contracts, the deployment script and the loop measurer are written and
-tested offline; the live deployment and the measured loops follow. Every number this README will quote comes from
-`docs/evidence/`, written by the scripts in this repository, so anyone can run them again. Until those files exist
-this README quotes no latency at all.
+tested offline. The four sections above are filled by `scripts/readme.py` from `docs/evidence/` and `deployments/`,
+written by the scripts in this repository, so anyone can run them again. A «pending» mark means the live run has not
+produced that value yet; this README never quotes a number the evidence cannot reproduce.
 
 ## Run it
 
@@ -65,7 +102,8 @@ bash scripts/deploy.sh --kering    # print the deployment plan; no network, no k
 With a funded Foundry keystore (`cast wallet import sekejap`), `bash scripts/deploy.sh` deploys both sides
 (idempotent), `python3 scripts/loop.py` runs one stop-loss loop and prints its three transactions, and
 `python3 scripts/measure.py` runs the measured series into `docs/evidence/latency.{json,md}`. How the legs are
-timed: [decision 0004](docs/decisions/0004-deploy-and-latency-scripts.md).
+timed: [decision 0004](docs/decisions/0004-deploy-and-latency-scripts.md). `python3 scripts/readme.py` then refreshes the
+figures in this README ([decision 0007](docs/decisions/0007-readme-figures-from-evidence.md)).
 
 ## Tests
 

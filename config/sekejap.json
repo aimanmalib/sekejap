@@ -133,5 +133,10 @@
         "tutup"
       ]
     }
+  },
+  "readme": {
+    "_about": "Inputs for scripts/readme.py: the template holding each generated README block, and the README whose matching <!-- sekejap:NAME --> regions it fills. Words outside the regions are written by hand.",
+    "template": "docs/hantar/readme.blocks.md",
+    "out": "README.md"
   }
 }

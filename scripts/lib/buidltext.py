@@ -52,19 +52,22 @@ def values(cfg, deployments, evidence):
     s = (evidence or {}).get("summary") or {}
     v = {"track": sub["track"], "repo_url": sub["repo_url"],
          "video_url": sub["video_url"] or pending(sub, "the owner uploads the demo video"),
-         "contracts": _contracts(cfg, deployments), "loop_hashes": _hashes(cfg, evidence)}
+         "contracts": _contracts(cfg, deployments), "loop_hashes": _hashes(cfg, evidence),
+         "base_block": fmt_ms(cfg["chains"]["base-sepolia"]["block_seconds"] * 1000)}
     if s.get("complete"):
         blk, wall = s["block_ms"]["origin_to_callback"], s["wall_ms"]["send_to_callback"]
         v.update(loops_complete=str(s["complete"]), loops_run=str(s["loops"]),
                  full_loop_block_p50=fmt_ms(blk["p50"]), full_loop_block_p95=fmt_ms(blk["p95"]),
                  full_loop_block_max=fmt_ms(blk["max"]), full_loop_wall_p50=fmt_ms(wall["p50"]),
-                 full_loop_wall_p95=fmt_ms(wall["p95"]),
+                 full_loop_wall_p95=fmt_ms(wall["p95"]), leg_origin_to_rvm_p50=fmt_ms(s["block_ms"]["origin_to_rvm"]["p50"]),
+                 leg_rvm_to_callback_p50=fmt_ms(s["block_ms"]["rvm_to_callback"]["p50"]),
                  latency_table="\n".join(stats_table(s["block_ms"], ["origin_to_rvm", "rvm_to_callback",
                                                                      "origin_to_callback"], pcts)))
     else:
         miss = pending(sub, "scripts/measure.py has not run")
         for k in ("loops_complete", "loops_run", "full_loop_block_p50", "full_loop_block_p95", "full_loop_block_max",
-                  "full_loop_wall_p50", "full_loop_wall_p95", "latency_table"):
+                  "full_loop_wall_p50", "full_loop_wall_p95", "latency_table", "leg_origin_to_rvm_p50",
+                  "leg_rvm_to_callback_p50"):
             v[k] = miss
     return v
 
