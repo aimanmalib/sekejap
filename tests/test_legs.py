@@ -62,9 +62,23 @@ class Report(unittest.TestCase):
               "summary": summarise(loops, cfg["measure"]["percentiles"])}
         md = render(ev, cfg)
         self.assertIn("complete (order sold by the callback): **4**", md)
-        self.assertIn("| Full loop: swap → callback | 2.0 s | 4.0 s | 4.0 s |", md)
+        self.assertIn("| Full loop: swap → callback | 1.0 s | 2.0 s | 4.0 s | 4.0 s |", md)
+        self.assertNotIn("clock offset", md)
         self.assertIn(cfg["chains"]["lasna"]["explorer_tx"] + "0x" + "2" * 64, md)
         self.assertIn("incomplete (seen: origin, callback)", md)
+
+    def test_negative_cross_chain_leg_is_called_clock_offset(self):
+        cfg = load_config()
+        loops = [loop(1, 100, 98, 101, 3000), loop(2, 100, 100, 101, 3000)]
+        md = render({"generated_at": "x", "loops": loops, "summary": summarise(loops, cfg["measure"]["percentiles"])}, cfg)
+        self.assertIn("| Base Sepolia swap → Lasna reactive tx | -2.0 s |", md)
+        self.assertIn("up to 2.0 s *before*", md)
+        self.assertNotIn("public Lasna RPC", md)
+        late = dict(loop(3, 100, 101, 102, 3000))
+        late["rvm"] = dict(late["rvm"], seen_ms=late["callback"]["seen_ms"] + 500)
+        md = render({"generated_at": "x", "loops": loops + [late],
+                     "summary": summarise(loops + [late], cfg["measure"]["percentiles"])}, cfg)
+        self.assertIn("In 1 of 3 loops the public Lasna RPC", md)
 
     def test_no_complete_loop(self):
         cfg = load_config()

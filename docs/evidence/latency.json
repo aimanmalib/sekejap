@@ -1,0 +1,590 @@
+{
+  "generated_at": "2026-12-03 05:05:25 UTC",
+  "addresses": {
+    "token0": "0x109e3088B274df34bdA07254439a66156BF9D541",
+    "token1": "0x75d8327d40625E1aDF742cb9e979A39208Fe4b05",
+    "pool": "0xD126A2e3D37557D438783bc86a9d2BE756bD7dD7",
+    "book": "0x529d338166668a67E494573414C33b37F0371A3C",
+    "reactive": "0x63A7F1f9399b4c55601F44F3E6D8232494d2f325"
+  },
+  "loops": [
+    {
+      "kind": "stop-loss",
+      "trigger": "922657106710490379",
+      "order_id": 2,
+      "place_tx": "0xda8b335cae221f54cd91f7cf9b40e360a297725a5d7bd877a6955e76b3025753",
+      "sent_ms": 1796274096564,
+      "origin": {
+        "tx": "0x8a34861653c79c31370829e061907c7e1b4d16e28ed2ee50f592c6017eb6b79e",
+        "block": 66761148,
+        "block_ts": 1796274098,
+        "seen_ms": 1796274098564
+      },
+      "rvm": {
+        "tx": "0x50b87ba26d1fce8e45cbf373732df7450d492e31c49479ed010465f1e147cb17",
+        "block": 9829350,
+        "block_ts": 1796274097,
+        "seen_ms": 1796274100461
+      },
+      "callback": {
+        "tx": "0x412ff1f279a002af7378b37d2596d220e8b53b007d2dc0c75edf552490390755",
+        "block": 66761153,
+        "block_ts": 1796274099,
+        "seen_ms": 1796274101739,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "take-profit",
+      "trigger": "904646675831949214",
+      "order_id": 3,
+      "place_tx": "0x54651372c818627256975a4abb9c3c195f219587d1b2d9c4f1df3ecc044c6423",
+      "sent_ms": 1796274106758,
+      "origin": {
+        "tx": "0xc56c444915ffd3a86d7223c8bf3e739b4c410fc03475e82f0bac0d0bfea09517",
+        "block": 66761199,
+        "block_ts": 1796274108,
+        "seen_ms": 1796274108649
+      },
+      "rvm": {
+        "tx": "0xc1c55474b3915961ccf4ea08d13630e0fa2b15dea6f2b7dec14173e552d3ec25",
+        "block": 9829360,
+        "block_ts": 1796274108,
+        "seen_ms": 1796274114338
+      },
+      "callback": {
+        "tx": "0xb8ddc90146beae81ff36badf0c09c9273d64a1083b6654867b3ec5c125a499d6",
+        "block": 66761207,
+        "block_ts": 1796274110,
+        "seen_ms": 1796274111638,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "stop-loss",
+      "trigger": "888258015570033136",
+      "order_id": 4,
+      "place_tx": "0xc846d184ff6f40cebf1979c7885bdd2a7e453b34cba3c98ef46e5c6fd5734ad1",
+      "sent_ms": 1796274119957,
+      "origin": {
+        "tx": "0x570b1c422cd89733e1f87fbd9920c695cadf238af8da2add496566b2be19edc9",
+        "block": 66761265,
+        "block_ts": 1796274121,
+        "seen_ms": 1796274121883
+      },
+      "rvm": {
+        "tx": "0x12a58feace64063fd818872860e78332de5288b97245ea3c015f6c18b2fd35f6",
+        "block": 9829372,
+        "block_ts": 1796274121,
+        "seen_ms": 1796274126365
+      },
+      "callback": {
+        "tx": "0x019cc3c895ee8a1e439a7f66e02a3392be477fa1e1c0ccbdbacc51a1127ed064",
+        "block": 66761273,
+        "block_ts": 1796274123,
+        "seen_ms": 1796274124116,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "take-profit",
+      "trigger": "871228784309482029",
+      "order_id": 5,
+      "place_tx": "0x73541369006e29ee69378ebd12f433fc54e7da417cf472852a596d1f9d1d5759",
+      "sent_ms": 1796274131273,
+      "origin": {
+        "tx": "0x3c5555d8ebbd7932c555e1f2653356286ce116c518340c7643220ba8e2eebdf8",
+        "block": 66761320,
+        "block_ts": 1796274132,
+        "seen_ms": 1796274132966
+      },
+      "rvm": {
+        "tx": "0xd7962614a084e4716fef8f51ae725e4fcda465efdb161642cf3d8eeb6d572ec2",
+        "block": 9829382,
+        "block_ts": 1796274132,
+        "seen_ms": 1796274134571
+      },
+      "callback": {
+        "tx": "0x58983d5e2782099f6a1ccbfb43d2a01fe6d7b891dce117ac49a3aecae09ba73d",
+        "block": 66761326,
+        "block_ts": 1796274134,
+        "seen_ms": 1796274135840,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "stop-loss",
+      "trigger": "855750213071184319",
+      "order_id": 6,
+      "place_tx": "0xa92678f71b887ffc54f5ce31899f670b410f10ad9d553dc6e83f39756521e1e8",
+      "sent_ms": 1796274140616,
+      "origin": {
+        "tx": "0xb1e119c68e7243caf4c3195246d7fa3d77d8509b2ef8f141a98f0b4192bc8828",
+        "block": 66761367,
+        "block_ts": 1796274142,
+        "seen_ms": 1796274142447
+      },
+      "rvm": {
+        "tx": "0x2627273ab1666174161fd162c54e559ea3dbb759d9067204d187850248b69e55",
+        "block": 9829391,
+        "block_ts": 1796274142,
+        "seen_ms": 1796274144372
+      },
+      "callback": {
+        "tx": "0x12863d9acfb8c1fe3eeb9b07d1882395cc81c5ff11959183c77012346225e796",
+        "block": 66761375,
+        "block_ts": 1796274143,
+        "seen_ms": 1796274145747,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "take-profit",
+      "trigger": "839631687481657447",
+      "order_id": 7,
+      "place_tx": "0xa9543b89b3ff142f2811b8d62bed68829f5892e1873eade60cebc310b283d44e",
+      "sent_ms": 1796274151538,
+      "origin": {
+        "tx": "0xe09cdc34df080f534fe99108a094c68e0e916b314566b2f6e6480c3d1979406c",
+        "block": 66761423,
+        "block_ts": 1796274153,
+        "seen_ms": 1796274153570
+      },
+      "rvm": {
+        "tx": "0xe204dba2f80f6e3db20fe0da9fb4c328d265349136b25ca5f6676f56b315a1b7",
+        "block": 9829401,
+        "block_ts": 1796274153,
+        "seen_ms": 1796274158339
+      },
+      "callback": {
+        "tx": "0xed8f020ebced9e4f78b73e9add25213078f8b25428c0ce8b84d66edd38a61741",
+        "block": 66761431,
+        "block_ts": 1796274155,
+        "seen_ms": 1796274156141,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "stop-loss",
+      "trigger": "824997486387723588",
+      "order_id": 8,
+      "place_tx": "0xca242e6f4ba09e557ccc2b725dea6b09e20b7f4b4713ab080e904a3fcfa4834e",
+      "sent_ms": 1796274163371,
+      "origin": {
+        "tx": "0xaa9f90bde52112a549ba4c4af19307542edcd08e3b94dd19b5904a308b7fff7b",
+        "block": 66761481,
+        "block_ts": 1796274165,
+        "seen_ms": 1796274165185
+      },
+      "rvm": {
+        "tx": "0x65faa96a44d608e89e1f58ac51a5081920e7199577656b59bb1480667b8c0572",
+        "block": 9829411,
+        "block_ts": 1796274164,
+        "seen_ms": 1796274166948
+      },
+      "callback": {
+        "tx": "0x80f1fe2dbebed0506df661c426211d7a6cced0769326e15ccad18891599aec53",
+        "block": 66761487,
+        "block_ts": 1796274166,
+        "seen_ms": 1796274168305,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "take-profit",
+      "trigger": "809725409096953227",
+      "order_id": 9,
+      "place_tx": "0xab782229f3d7d24e909a09468fd4a7851cbbe17488053cad2d30e37877310d05",
+      "sent_ms": 1796274172841,
+      "origin": {
+        "tx": "0x648447e786dc227f2f0e3a3f3c1eb8768c2fdf23917be3a54ca08fadfeafb047",
+        "block": 66761529,
+        "block_ts": 1796274174,
+        "seen_ms": 1796274174648
+      },
+      "rvm": {
+        "tx": "0xe3351074cfa9619ba99f35d800036632193636b8a0f5dfef607a3b90364bf5e0",
+        "block": 9829420,
+        "block_ts": 1796274174,
+        "seen_ms": 1796274179539
+      },
+      "callback": {
+        "tx": "0x4d291247c366b4ed1112e0f9027dd6e31a5ce0a1bb432a561200ade9eb08d340",
+        "block": 66761535,
+        "block_ts": 1796274175,
+        "seen_ms": 1796274177154,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "stop-loss",
+      "trigger": "795875671093631861",
+      "order_id": 10,
+      "place_tx": "0x1e5cdfbab8eb9fdcfe314c0446f62e19e32dc7d658aa3fc7efdd4c1777eb8809",
+      "sent_ms": 1796274185039,
+      "origin": {
+        "tx": "0x9d0451f931d3671877c2e5d612f8fb2fc6cbbf44871b96d1423f7d54445d62bd",
+        "block": 66761591,
+        "block_ts": 1796274187,
+        "seen_ms": 1796274187161
+      },
+      "rvm": {
+        "tx": "0xd2bec17bb214ee51e0518d4b16da9ec94d6579aa79c009c19ed578e6bbcb4b9c",
+        "block": 9829431,
+        "block_ts": 1796274186,
+        "seen_ms": 1796274189458
+      },
+      "callback": {
+        "tx": "0x3aac1ebc44ef6727da3a0c7f3898dc9f304436f60333a3cfdd955d28dcbff881",
+        "block": 66761596,
+        "block_ts": 1796274188,
+        "seen_ms": 1796274190944,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "take-profit",
+      "trigger": "781391369806230284",
+      "order_id": 11,
+      "place_tx": "0x59db8236e5e43e72c01c6fc4d4b1b78cf1443fc181e201552d426411f335c2ee",
+      "sent_ms": 1796274196738,
+      "origin": {
+        "tx": "0x3c300e25ea54e7a7756f111088acf12185c13faccf48d65c4dc44452df1d004c",
+        "block": 66761649,
+        "block_ts": 1796274198,
+        "seen_ms": 1796274198856
+      },
+      "rvm": {
+        "tx": "0x09eeb7d367c239af484e400b5c660fce7b171ebd0cd6cb3cbfebee1594752bc8",
+        "block": 9829442,
+        "block_ts": 1796274198,
+        "seen_ms": 1796274201065
+      },
+      "callback": {
+        "tx": "0xd1aee40a29c847c8dbe9937dfcb88c9c363150385b06df4ef5072be3130a1b76",
+        "block": 66761655,
+        "block_ts": 1796274199,
+        "seen_ms": 1796274202440,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "stop-loss",
+      "trigger": "768271394393558600",
+      "order_id": 12,
+      "place_tx": "0x8db8d875d4683c76fd241ce4775303391a1a916fd2333fe33346130f7f8d0730",
+      "sent_ms": 1796274207946,
+      "origin": {
+        "tx": "0xf4cf45a825503bf3a1eebeac619652230ca06fb7c85915d4e5750661b221639c",
+        "block": 66761705,
+        "block_ts": 1796274209,
+        "seen_ms": 1796274209949
+      },
+      "rvm": {
+        "tx": "0x1a874a58bd25a43b68c5084342559c5bda63c9455f5d340f1d73f7759324e9df",
+        "block": 9829453,
+        "block_ts": 1796274209,
+        "seen_ms": 1796274214939
+      },
+      "callback": {
+        "tx": "0x686920f65051319502c5f60e63d05f958a5469cc5380f707740e5bfba4285b9d",
+        "block": 66761713,
+        "block_ts": 1796274211,
+        "seen_ms": 1796274212544,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "take-profit",
+      "trigger": "754521208497313448",
+      "order_id": 13,
+      "place_tx": "0x3a5b0266685324f7821cb6abc4db68f936dc82e18a8ae7b1d97402ac20e66ee3",
+      "sent_ms": 1796274221270,
+      "origin": {
+        "tx": "0xd6e41424d8ff3bdf0a00adca3312a481f36a98303abba5c310fc97972e699624",
+        "block": 66761772,
+        "block_ts": 1796274223,
+        "seen_ms": 1796274223347
+      },
+      "rvm": {
+        "tx": "0x66764314875c715ab5bd78a76e4b40ccbcbaad098c9c61f4a2adcd2b92c02c3a",
+        "block": 9829465,
+        "block_ts": 1796274222,
+        "seen_ms": 1796274225260
+      },
+      "callback": {
+        "tx": "0xb1f8cf01ab75227f7a6f03bf72963e63c4d9384d1ae5117d5f9871e86ebc3807",
+        "block": 66761779,
+        "block_ts": 1796274224,
+        "seen_ms": 1796274227145,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "stop-loss",
+      "trigger": "742080968692494655",
+      "order_id": 14,
+      "place_tx": "0x53d7dcbd2019357a9242b327bf706e60f722bdd1ab514e291cedd644071f637f",
+      "sent_ms": 1796274234243,
+      "origin": {
+        "tx": "0x7bf1de65cadda5318685f63e233655a30cf74b6b7a0773b34c7ffd0854ee10cd",
+        "block": 66761841,
+        "block_ts": 1796274237,
+        "seen_ms": 1796274237261
+      },
+      "rvm": {
+        "tx": "0x016da2afca7ac74f52abb7a410f2b21e731bf23932e6287f260b5852a7bf5d3a",
+        "block": 9829477,
+        "block_ts": 1796274236,
+        "seen_ms": 1796274239259
+      },
+      "callback": {
+        "tx": "0xf13b7e3c5a765f1285db2e52863f2971e2c8cdb788b063e5cd7a5014bc3cc654",
+        "block": 66761845,
+        "block_ts": 1796274237,
+        "seen_ms": 1796274240942,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "take-profit",
+      "trigger": "729015743442804763",
+      "order_id": 15,
+      "place_tx": "0x99e8cc1a133df4281953297e12ce02e287ce30e1ddaa488de633cb83711abdeb",
+      "sent_ms": 1796274247840,
+      "origin": {
+        "tx": "0xd56acfb2b387017895ea815dacc0f8d6f32f5db27fdc006074324332e35d6d67",
+        "block": 66761906,
+        "block_ts": 1796274250,
+        "seen_ms": 1796274250477
+      },
+      "rvm": {
+        "tx": "0xd12e6d74c02b108aab4a8b6b0a0a12c5aa84c511d9576904c3988d988a70b27a",
+        "block": 9829489,
+        "block_ts": 1796274249,
+        "seen_ms": 1796274252654
+      },
+      "callback": {
+        "tx": "0x74b3375c5c66e603d27fc2c0b46a645dc7be9a9819ef41442549872282797f04",
+        "block": 66761912,
+        "block_ts": 1796274251,
+        "seen_ms": 1796274254138,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "stop-loss",
+      "trigger": "717209415295908294",
+      "order_id": 16,
+      "place_tx": "0xa3471c6e30eec1e3ee2e8e7e3aa8a44a451cc0208e849aba32dd544a2bf930d3",
+      "sent_ms": 1796274259739,
+      "origin": {
+        "tx": "0x4fb13edafd4deae5e78ddfff0e2c7c138f570b4da538db0afcd9417b05bf3af9",
+        "block": 66761964,
+        "block_ts": 1796274261,
+        "seen_ms": 1796274261865
+      },
+      "rvm": {
+        "tx": "0x97ce4b9f1d8404b7a4ad8649656184efeebea96ae7a5a8b72e9c6c1210db8d5d",
+        "block": 9829499,
+        "block_ts": 1796274260,
+        "seen_ms": 1796274263847
+      },
+      "callback": {
+        "tx": "0x5743c1fe947cbdd221841213b34cb7868ea1fc0fe7259b8de9e1d7183c25e956",
+        "block": 66761969,
+        "block_ts": 1796274262,
+        "seen_ms": 1796274265259,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "take-profit",
+      "trigger": "704784054622330001",
+      "order_id": 17,
+      "place_tx": "0xba99f9ddf32908d7c2da8acbd02d975120b6938e000a2a2e5d3f7e3b72529b5e",
+      "sent_ms": 1796274271259,
+      "origin": {
+        "tx": "0xbc0178d2208bee7296dbff9d5b579ca864663a8c9e555d600d1d71f9b5258b11",
+        "block": 66762026,
+        "block_ts": 1796274274,
+        "seen_ms": 1796274274170
+      },
+      "rvm": {
+        "tx": "0x16989368e3d0e82ec7511e9011528f3c8c2992b527a28992eb9102ca0e904a44",
+        "block": 9829510,
+        "block_ts": 1796274272,
+        "seen_ms": 1796274276359
+      },
+      "callback": {
+        "tx": "0xbffe5fe6813943a08204d92056aff6b892232bfbe3cd063a4304b3c627e70533",
+        "block": 66762030,
+        "block_ts": 1796274274,
+        "seen_ms": 1796274277948,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "stop-loss",
+      "trigger": "693569601037212683",
+      "order_id": 18,
+      "place_tx": "0xed53b7bdffe2017b9e8f4432b3141350639eb1871cf598f04d94651ddf9519b9",
+      "sent_ms": 1796274283081,
+      "origin": {
+        "tx": "0x7d403748e9880731596d8f3c012bc8c6f603eacf0c690096771363ce14781fba",
+        "block": 66762081,
+        "block_ts": 1796274285,
+        "seen_ms": 1796274285166
+      },
+      "rvm": {
+        "tx": "0x822118c4bccbc1057370fe4525bf55bc52a4cba8742f09765c8988e90f39b417",
+        "block": 9829520,
+        "block_ts": 1796274283,
+        "seen_ms": 1796274286861
+      },
+      "callback": {
+        "tx": "0x676a768c8644824a00544c227eee935a14830bbbf8404aac8497340dde3d1a99",
+        "block": 66762085,
+        "block_ts": 1796274285,
+        "seen_ms": 1796274288207,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "take-profit",
+      "trigger": "681742671330043755",
+      "order_id": 19,
+      "place_tx": "0xd0663f62cc7dcac4db894aabb5fec47e3da15dea74b5f397bda77e7e023915e2",
+      "sent_ms": 1796274293078,
+      "origin": {
+        "tx": "0x515f98f1c9527af71bde743c2f67a2df0d44e650e6d6de2c1e768c49d54b6ea9",
+        "block": 66762131,
+        "block_ts": 1796274295,
+        "seen_ms": 1796274295155
+      },
+      "rvm": {
+        "tx": "0xc49a26a53b8e94dead3b076280e38822a4d342bf1daac83e7bba98edf353123f",
+        "block": 9829530,
+        "block_ts": 1796274295,
+        "seen_ms": 1796274297246
+      },
+      "callback": {
+        "tx": "0x41bf13bcdd36d52ba9bdc0a2465f7300bdfc7a2bc41ded363db32f962dd62692",
+        "block": 66762140,
+        "block_ts": 1796274296,
+        "seen_ms": 1796274298739,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "stop-loss",
+      "trigger": "671081473146423489",
+      "order_id": 20,
+      "place_tx": "0x3f8be30957306215ba87e953138ec05faa3d63e324e42e2a1851d8f8a02e83ad",
+      "sent_ms": 1796274304775,
+      "origin": {
+        "tx": "0x86a5fed94f3e44d03853e047dacc6b19d9fad3ffa700bc9dd1af5fea71431ba5",
+        "block": 66762194,
+        "block_ts": 1796274307,
+        "seen_ms": 1796274307651
+      },
+      "rvm": {
+        "tx": "0xf3bef40f25665e899222d84e58106b6f5da919aac4f7db50e41413be3900898a",
+        "block": 9829541,
+        "block_ts": 1796274307,
+        "seen_ms": 1796274312470
+      },
+      "callback": {
+        "tx": "0x0cf279f13001c04410003df919b1c32dd1082cb64b6048f05a4f6847121ba0ab",
+        "block": 66762200,
+        "block_ts": 1796274308,
+        "seen_ms": 1796274310047,
+        "result": "executed"
+      }
+    },
+    {
+      "kind": "take-profit",
+      "trigger": "659814851484406392",
+      "order_id": 21,
+      "place_tx": "0xce76bc8ad02f319a061e61aa59167e907acff6328efe9c41816659c29b472838",
+      "sent_ms": 1796274319344,
+      "origin": {
+        "tx": "0x3734e9519e318ae85eab086c622ce5e05a9e3ece91ae80440122a6c5133af584",
+        "block": 66762262,
+        "block_ts": 1796274321,
+        "seen_ms": 1796274321357
+      },
+      "rvm": {
+        "tx": "0x411c99f662898596cd53507b825e8f67641ab986a4edb8cd332754ae695247e0",
+        "block": 9829554,
+        "block_ts": 1796274321,
+        "seen_ms": 1796274323476
+      },
+      "callback": {
+        "tx": "0x8dcec1a0f82f61a490a1436e28cb6f656b86d10f210174b340f7e150b2022f2f",
+        "block": 66762270,
+        "block_ts": 1796274322,
+        "seen_ms": 1796274324944,
+        "result": "executed"
+      }
+    }
+  ],
+  "summary": {
+    "loops": 20,
+    "complete": 20,
+    "incomplete": 0,
+    "block_ms": {
+      "origin_to_rvm": {
+        "n": 20,
+        "min": -2000,
+        "max": 0,
+        "p50": 0,
+        "p95": 0
+      },
+      "rvm_to_callback": {
+        "n": 20,
+        "min": 1000,
+        "max": 2000,
+        "p50": 2000,
+        "p95": 2000
+      },
+      "origin_to_callback": {
+        "n": 20,
+        "min": 0,
+        "max": 2000,
+        "p50": 1000,
+        "p95": 2000
+      }
+    },
+    "wall_ms": {
+      "send_to_origin": {
+        "n": 20,
+        "min": 1693,
+        "max": 3018,
+        "p50": 2032,
+        "p95": 2911
+      },
+      "origin_to_rvm": {
+        "n": 20,
+        "min": 1605,
+        "max": 5689,
+        "p50": 2119,
+        "p95": 4990
+      },
+      "rvm_to_callback": {
+        "n": 20,
+        "min": -2700,
+        "max": 1885,
+        "p50": 1357,
+        "p95": 1683
+      },
+      "send_to_callback": {
+        "n": 20,
+        "min": 4159,
+        "max": 6699,
+        "p50": 5175,
+        "p95": 6689
+      }
+    }
+  }
+}

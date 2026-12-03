@@ -20,12 +20,37 @@ def fmt_ms(v):
 
 
 def stats_table(stats, names, percentiles):
-    cols = [f"p{p}" for p in percentiles] + ["max"]
+    cols = ["min"] + [f"p{p}" for p in percentiles] + ["max"]
     out = ["| Leg | " + " | ".join(cols) + " |", "|---|" + "---:|" * len(cols)]
     for n in names:
         s = stats[n]
         out.append(f"| {LABEL[n]} | " + " | ".join(fmt_ms(s[c]) for c in cols) + " |")
     return out
+
+
+def skew_note(block):
+    """Lasna and Base Sepolia stamp blocks with their own clocks. When a cross-chain leg reads negative, say so and
+    point at the leg that uses one clock on both ends, instead of letting a 0 ms median pass as a measurement."""
+    low = min(block[n]["min"] for n in ("origin_to_rvm", "rvm_to_callback"))
+    if low >= 0:
+        return []
+    return ["", f"Cross-chain rows compare two clocks: a Lasna block was stamped up to {fmt_ms(-low)} *before* the "
+            "Base Sepolia block it reacted to, which is impossible in real time, so those two rows carry that much "
+            "clock offset. The full-loop row starts and ends on Base Sepolia, one clock, and has no offset."]
+
+
+def rvm_seen_late(loops):
+    """Complete loops in which the public Lasna RPC showed the reactive tx only after the callback was visible."""
+    return sum(1 for lp in loops if complete(lp) and legs(lp)["wall_ms"]["rvm_to_callback"] < 0)
+
+
+def late_note(loops, complete_n):
+    late = rvm_seen_late(loops)
+    if not late:
+        return []
+    return ["", f"In {late} of {complete_n} loops the public Lasna RPC showed the reactive tx only *after* the callback "
+            "was already visible on Base Sepolia, so the two middle rows measure when an RPC shows a transaction, not "
+            "when it happened. The full-loop row reads Base Sepolia only."]
 
 
 def _link(explorer, tx):
@@ -47,11 +72,11 @@ def render(evidence, cfg):
         return "\n".join(lines + ["No complete loop yet.", ""])
     lines += ["## Chain clocks (block timestamps)", "",
               "Each point's own block timestamp. Block timestamps are whole seconds, so each leg is exact to ±1 s.", ""]
-    lines += stats_table(s["block_ms"], [n for n, *_ in BLOCK_LEGS], pcts)
+    lines += stats_table(s["block_ms"], [n for n, *_ in BLOCK_LEGS], pcts) + skew_note(s["block_ms"])
     lines += ["", "## Wall clock (what a user waits)", "",
               f"Milliseconds on the measuring machine when each point was first seen, polling every "
               f"{cfg['measure']['poll_interval_s']} s, so a leg can read up to one poll interval long.", ""]
-    lines += stats_table(s["wall_ms"], [n for n, *_ in WALL_LEGS], pcts)
+    lines += stats_table(s["wall_ms"], [n for n, *_ in WALL_LEGS], pcts) + late_note(evidence["loops"], s["complete"])
     lines += ["", "## Every loop", "",
               "| # | Order | Origin swap (Base Sepolia) | Reactive tx (Lasna) | Callback (Base Sepolia) | Chain clock | Wall clock |",
               "|---:|---|---|---|---|---:|---:|"]

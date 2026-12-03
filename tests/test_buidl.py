@@ -96,7 +96,7 @@ class Live(unittest.TestCase):
         self.assertIn("4 measured loops out of 5 run", self.text)
         self.assertIn("median 3.0 s, p95 5.0 s, worst 5.0 s", self.text)
         self.assertIn("Median full loop: 3.0 s by block timestamps", self.text)
-        self.assertIn("| Full loop: swap → callback | 3.0 s | 5.0 s | 5.0 s |", self.text)
+        self.assertIn("| Full loop: swap → callback | 2.0 s | 3.0 s | 5.0 s | 5.0 s |", self.text)
 
     def test_hashes_are_the_first_complete_loops(self):
         sub = self.cfg["submission"]

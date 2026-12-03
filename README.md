@@ -47,14 +47,20 @@ and deadline in this project uses timestamps, never block counts.
 ## Measured loop
 
 <!-- sekejap:measured -->
-⟨pending: scripts/measure.py has not run⟩ complete loops out of ⟨pending: scripts/measure.py has not run⟩ run on Base Sepolia and Reactive Lasna, each from the swap that
+20 complete loops out of 20 run on Base Sepolia and Reactive Lasna, each from the swap that
 moved the price through an order's level to the callback that sold it. Chain clock (block timestamps, exact to ±1 s):
 
-⟨pending: scripts/measure.py has not run⟩
+| Leg | min | p50 | p95 | max |
+|---|---:|---:|---:|---:|
+| Base Sepolia swap → Lasna reactive tx | -2.0 s | 0 ms | 0 ms | 0 ms |
+| Lasna reactive tx → Base Sepolia callback | 1.0 s | 2.0 s | 2.0 s | 2.0 s |
+| Full loop: swap → callback | 0 ms | 1.0 s | 2.0 s | 2.0 s |
+
+Cross-chain rows compare two clocks: a Lasna block was stamped up to 2.0 s *before* the Base Sepolia block it reacted to, which is impossible in real time, so those two rows carry that much clock offset. The full-loop row starts and ends on Base Sepolia, one clock, and has no offset.
 
 Full loop as a user waits it, from sending the swap to seeing the sale on the measuring machine: median
-⟨pending: scripts/measure.py has not run⟩, p95 ⟨pending: scripts/measure.py has not run⟩. Every loop with its three transaction hashes:
-⟨pending: scripts/measure.py writes the per-loop evidence file⟩.
+5.2 s, p95 6.7 s. Every loop with its three transaction hashes:
+[`docs/evidence/latency.md`](docs/evidence/latency.md).
 <!-- /sekejap:measured -->
 
 ## Why it needs Reactive Omni
@@ -63,22 +69,43 @@ Full loop as a user waits it, from sending the swap to seeing the sale on the me
 Base Sepolia now produces a block every 200 ms. On a chain that fast, most of a stop order's delay is the
 watcher, not the chain: an off-chain bot adds its polling interval, its node round trips and its signing queue, and it
 stops when its server does. Sekejap has no bot. Reactive Network carries the pool's `Sync` log from Base Sepolia to the
-reactive contract on Lasna, and carries the callback from Lasna back to Base Sepolia. Medians by block timestamps:
-swap → reactive transaction ⟨pending: scripts/measure.py has not run⟩, reactive transaction → sale ⟨pending: scripts/measure.py has not run⟩, full
-loop ⟨pending: scripts/measure.py has not run⟩. The reactive side reads only the V2 `Sync` event, so the same contract can watch any V2
+reactive contract on Lasna, and carries the callback from Lasna back to Base Sepolia. End to end, by Base Sepolia's
+own block timestamps, swap block → sale block: median 1.0 s, worst 2.0 s; as a user
+waits it, median 5.2 s. We quote the loop whole, not leg by leg: Lasna stamps blocks on its own clock,
+and in 6 of 20 loops the public Lasna RPC showed the reactive transaction only after the sale was already on Base
+Sepolia. The reactive side reads only the V2 `Sync` event, so the same contract can watch any V2
 pair the Reactive Network follows, without a server per pool.
 <!-- /sekejap:why-omni -->
 
 ## Deployed contracts
 
 <!-- sekejap:contracts -->
-⟨pending: deployments/ is empty until scripts/deploy.sh runs⟩
+| Contract | Chain | Address |
+|---|---|---|
+| SekejapReactive | Reactive Lasna | [`0x63A7F1f9399b4c55601F44F3E6D8232494d2f325`](https://repo.sourcify.dev/5318007/0x63A7F1f9399b4c55601F44F3E6D8232494d2f325) |
+| Test token SKA | Base Sepolia | [`0x109e3088B274df34bdA07254439a66156BF9D541`](https://base-sepolia.blockscout.com/address/0x109e3088B274df34bdA07254439a66156BF9D541?tab=contract) |
+| Test token SKB | Base Sepolia | [`0x75d8327d40625E1aDF742cb9e979A39208Fe4b05`](https://base-sepolia.blockscout.com/address/0x75d8327d40625E1aDF742cb9e979A39208Fe4b05?tab=contract) |
+| SekejapPool (V2-style pool) | Base Sepolia | [`0xD126A2e3D37557D438783bc86a9d2BE756bD7dD7`](https://repo.sourcify.dev/84532/0xD126A2e3D37557D438783bc86a9d2BE756bD7dD7) |
+| StopBook (orders + sweep) | Base Sepolia | [`0x529d338166668a67E494573414C33b37F0371A3C`](https://repo.sourcify.dev/84532/0x529d338166668a67E494573414C33b37F0371A3C) |
 <!-- /sekejap:contracts -->
 
 ## Transactions showing the full loop
 
 <!-- sekejap:loop-hashes -->
-⟨pending: no complete loop in docs/evidence/latency.json yet⟩
+Stop-loss order #2:
+1. Swap that moves the price (Base Sepolia): https://base-sepolia.blockscout.com/tx/0x8a34861653c79c31370829e061907c7e1b4d16e28ed2ee50f592c6017eb6b79e
+2. Reactive transaction (Lasna): https://lasna.reactscan.net/tx/0x50b87ba26d1fce8e45cbf373732df7450d492e31c49479ed010465f1e147cb17
+3. Callback that sells the order (Base Sepolia): https://base-sepolia.blockscout.com/tx/0x412ff1f279a002af7378b37d2596d220e8b53b007d2dc0c75edf552490390755
+
+Take-profit order #3:
+1. Swap that moves the price (Base Sepolia): https://base-sepolia.blockscout.com/tx/0xc56c444915ffd3a86d7223c8bf3e739b4c410fc03475e82f0bac0d0bfea09517
+2. Reactive transaction (Lasna): https://lasna.reactscan.net/tx/0xc1c55474b3915961ccf4ea08d13630e0fa2b15dea6f2b7dec14173e552d3ec25
+3. Callback that sells the order (Base Sepolia): https://base-sepolia.blockscout.com/tx/0xb8ddc90146beae81ff36badf0c09c9273d64a1083b6654867b3ec5c125a499d6
+
+Stop-loss order #4:
+1. Swap that moves the price (Base Sepolia): https://base-sepolia.blockscout.com/tx/0x570b1c422cd89733e1f87fbd9920c695cadf238af8da2add496566b2be19edc9
+2. Reactive transaction (Lasna): https://lasna.reactscan.net/tx/0x12a58feace64063fd818872860e78332de5288b97245ea3c015f6c18b2fd35f6
+3. Callback that sells the order (Base Sepolia): https://base-sepolia.blockscout.com/tx/0x019cc3c895ee8a1e439a7f66e02a3392be477fa1e1c0ccbdbacc51a1127ed064
 <!-- /sekejap:loop-hashes -->
 
 ## Status

@@ -75,6 +75,15 @@ class ChainFoundry:
         return "0x" + "5" * 64
 
 
+class FlakyExplorer(ChainFoundry):
+    """Blockscout refuses (rate limit), Sourcify accepts."""
+
+    def verify(self, address, contract, chain_id, sig, args, verifier, url=None):
+        self.txs.append(("verify", verifier))
+        if verifier == "blockscout":
+            raise RuntimeError("Too many requests\nmore context")
+
+
 class Deploy(unittest.TestCase):
     def setUp(self):
         self.cfg = load_config()
@@ -92,6 +101,15 @@ class Deploy(unittest.TestCase):
         self.assertEqual(kinds, ["TestToken", "TestToken", "SekejapPool", "StopBook", "SekejapReactive"])
         self.assertEqual(first, 10)  # 5 contracts, 2 approvals, liquidity, 2 fundings
         self.assertEqual(self.deploy(f).run(), 0)
+
+    def test_verification_falls_back_to_sourcify(self):
+        f = FlakyExplorer(self.cfg)
+        d = deployer.Deployer(f, self.cfg, self.rpcs, self.out.name, verify=True, log=lambda *_: None)
+        d.run()
+        book = d.sides["base-sepolia"].contracts["book"]
+        self.assertTrue(book["verified"])
+        self.assertEqual(book["source"], f"https://repo.sourcify.dev/84532/{book['address']}")
+        self.assertIn(("verify", "blockscout"), f.txs)
 
     def test_book_trusts_the_reactive_contract(self):
         f = ChainFoundry(self.cfg)

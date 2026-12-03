@@ -1,0 +1,64 @@
+{
+  "chain_id": 84532,
+  "contracts": {
+    "token0": {
+      "address": "0x109e3088B274df34bdA07254439a66156BF9D541",
+      "tx": "0xce6576a0837eefe97d4c98f09b859c661aec874d1a6d1186770b11b7557a203e",
+      "block": 66760104,
+      "kind": "token",
+      "args": [
+        "Sekejap Test Alpha",
+        "SKA",
+        "1000000000000000000000000",
+        "0x4Bc8AcBeE5E43fED77F49B566f149A5dFB1d52f0"
+      ],
+      "verified": true,
+      "source": "https://base-sepolia.blockscout.com/address/0x109e3088B274df34bdA07254439a66156BF9D541?tab=contract"
+    },
+    "token1": {
+      "address": "0x75d8327d40625E1aDF742cb9e979A39208Fe4b05",
+      "tx": "0x254637e4f293ef1737c39ce79a779ae99988e3191dfc25d65d71d9d65f2aea96",
+      "block": 66760122,
+      "kind": "token",
+      "args": [
+        "Sekejap Test Beta",
+        "SKB",
+        "1000000000000000000000000",
+        "0x4Bc8AcBeE5E43fED77F49B566f149A5dFB1d52f0"
+      ],
+      "verified": true,
+      "source": "https://base-sepolia.blockscout.com/address/0x75d8327d40625E1aDF742cb9e979A39208Fe4b05?tab=contract"
+    },
+    "pool": {
+      "address": "0xD126A2e3D37557D438783bc86a9d2BE756bD7dD7",
+      "tx": "0x439c693153532676657be992895ae0b004d016b16a4844018fb3cf9c68118dc5",
+      "block": 66760140,
+      "kind": "pool",
+      "args": [
+        "0x109e3088B274df34bdA07254439a66156BF9D541",
+        "0x75d8327d40625E1aDF742cb9e979A39208Fe4b05",
+        "30"
+      ],
+      "verified": true,
+      "source": "https://repo.sourcify.dev/84532/0xD126A2e3D37557D438783bc86a9d2BE756bD7dD7"
+    },
+    "book": {
+      "address": "0x529d338166668a67E494573414C33b37F0371A3C",
+      "tx": "0xb314fb05a9c892245f874d4140c2d75c925084858dd1263cdf161045a61540ce",
+      "block": 66760204,
+      "kind": "book",
+      "args": [
+        "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+        "0x63A7F1f9399b4c55601F44F3E6D8232494d2f325",
+        "0xD126A2e3D37557D438783bc86a9d2BE756bD7dD7",
+        "8"
+      ],
+      "verified": true,
+      "source": "https://repo.sourcify.dev/84532/0x529d338166668a67E494573414C33b37F0371A3C"
+    }
+  },
+  "token0": "0x109e3088B274df34bdA07254439a66156BF9D541",
+  "token1": "0x75d8327d40625E1aDF742cb9e979A39208Fe4b05",
+  "pool": "0xD126A2e3D37557D438783bc86a9d2BE756bD7dD7",
+  "book": "0x529d338166668a67E494573414C33b37F0371A3C"
+}

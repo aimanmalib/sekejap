@@ -148,21 +148,29 @@ class Deployer:
         if not self.verify_on:
             return
         for side in self.sides.values():
-            v = self.cfg["verifiers"][side.name]
             for key, rec in side.contracts.items():
                 if rec.get("verified"):
                     continue
-                contract, sig = planmod.SPECS[rec["kind"]]
-                try:
-                    self.f.verify(rec["address"], contract, side.chain["chain_id"], sig, rec["args"], v["verifier"],
-                                  v.get("verifier_url"))
-                except Exception as e:  # an explorer outage must not undo a finished deployment
-                    self.log(f"! {side.name} {key} not verified yet: {e}")
+                link = self._verify_one(side, key, rec)
+                if not link:  # an explorer outage must not undo a finished deployment
                     continue
-                rec["verified"] = True
-                rec["source"] = v["link"].format(chain_id=side.chain["chain_id"], address=rec["address"])
+                rec["verified"], rec["source"] = True, link
                 side.save()
-                self.log(f"+ {side.name} {key} verified")
+                self.log(f"+ {side.name} {key} verified: {link}")
+
+    def _verify_one(self, side, key, rec):
+        """The chain's verifier, then each config `fallback` in turn (Blockscout rate-limits its API, and it shows a
+        Sourcify match on the address page too). Returns the source link of the first that succeeds, else None."""
+        contract, sig = planmod.SPECS[rec["kind"]]
+        primary, cid = self.cfg["verifiers"][side.name], side.chain["chain_id"]
+        for v in [primary, *primary.get("fallback", [])]:
+            try:
+                self.f.verify(rec["address"], contract, cid, sig, rec["args"], v["verifier"], v.get("verifier_url"))
+            except Exception as e:
+                self.log(f"! {side.name} {key} not verified by {v['verifier']}: {str(e).splitlines()[0]}")
+                continue
+            return v["link"].format(chain_id=cid, address=rec["address"])
+        return None
 
     def _send(self, side, to, sig, args, label, value_wei=0):
         tx = self.f.send(side.rpc, to, sig, [str(a) for a in args], value_wei)

@@ -1,0 +1,23 @@
+{
+  "chain_id": 5318007,
+  "contracts": {
+    "reactive": {
+      "address": "0x63A7F1f9399b4c55601F44F3E6D8232494d2f325",
+      "tx": "0x65f06ca12a3e20166db145a4e99b511e290193793f031a3937674787f8cdf10c",
+      "block": 9829178,
+      "kind": "reactive",
+      "args": [
+        "84532",
+        "0xD126A2e3D37557D438783bc86a9d2BE756bD7dD7",
+        "0x529d338166668a67E494573414C33b37F0371A3C",
+        "900000",
+        "8",
+        "64",
+        "30"
+      ],
+      "verified": true,
+      "source": "https://repo.sourcify.dev/5318007/0x63A7F1f9399b4c55601F44F3E6D8232494d2f325"
+    }
+  },
+  "reactive": "0x63A7F1f9399b4c55601F44F3E6D8232494d2f325"
+}

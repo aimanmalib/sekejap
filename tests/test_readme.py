@@ -94,9 +94,10 @@ class Live(unittest.TestCase):
         self.assertEqual((s["origin_to_rvm"]["p50"], s["rvm_to_callback"]["p50"]), (1000, 2000))
         measured = section(self.text, "Measured loop")
         self.assertIn("4 complete loops out of 5 run", measured)
-        self.assertIn("| Full loop: swap → callback | 3.0 s | 5.0 s | 5.0 s |", measured)
+        self.assertIn("| Full loop: swap → callback | 2.0 s | 3.0 s | 5.0 s | 5.0 s |", measured)
         why = section(self.text, "Why it needs Reactive Omni")
-        self.assertIn("swap → reactive transaction 1.0 s, reactive transaction → sale 2.0 s, full\nloop 3.0 s", why)
+        self.assertIn("swap block → sale block: median 3.0 s, worst 5.0 s; as a user\nwaits it, median 3.0 s.", why)
+        self.assertIn("in 0 of 4 loops the public Lasna RPC", why)
         self.assertIn("a block every 200 ms", why)
         md = self.cfg["measure"]["evidence_md"]
         self.assertIn(f"[`{md}`]({md})", measured)
