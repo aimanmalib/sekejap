@@ -1,0 +1,107 @@
+{
+ "_about": "Judge deck content for the shared deck engine. Every number on a slide must appear in a `sumber` file; images are local files relative to this folder.",
+ "tajuk": "Sekejap",
+ "bahasa": "en",
+ "label": "Sekejap · Reactive Omni Buildathon",
+ "sumber": [
+  "README.md",
+  "docs/evidence/latency.md"
+ ],
+ "tema": [
+  "brand/deck.css"
+ ],
+ "slaid": [
+  {
+   "jenis": "kulit",
+   "tajuk": "Sekejap",
+   "lead": "Stop-loss and take-profit orders for a Uniswap V2-style pool, fired on-chain by a reactive contract. No bot, no server, no keeper key.",
+   "kaki": [
+    "https://github.com/aimanmalib/sekejap",
+    "Track: Every Second Counts. Aiman Malib, Malaysia. Solo."
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "A stop order is only as good as its watcher",
+   "kriteria": "Problem",
+   "poin": [
+    "Between the price crossing your level and the sale, someone has to notice and act.",
+    "On most chains that is an off-chain bot: it polls a node, decides, signs and sends.",
+    "Slow, rate-limited, out of gas or offline, the order becomes a promise nobody keeps."
+   ],
+   "gambar": "../../media/trigger.svg",
+   "kapsyen": "Stop-loss sells on the way down, take-profit on the way up; in between nothing happens"
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "The watcher moves on-chain",
+   "kriteria": "How it works",
+   "poin": [
+    "SekejapPool on Base Sepolia emits the Uniswap V2 Sync event on every swap.",
+    "SekejapReactive on Reactive Lasna follows Sync and keeps the nearest levels in state.",
+    "A crossing emits one callback; StopBook re-checks the price and sells with a minimum output."
+   ],
+   "gambar": "../../media/loop.svg",
+   "kapsyen": "Swap on Base Sepolia → reaction on Lasna → sale on Base Sepolia"
+  },
+  {
+   "jenis": "angka",
+   "tajuk": "Measured on live testnets",
+   "kriteria": "Every Second Counts",
+   "angka": [
+    {
+     "nilai": "20/20",
+     "label": "loops complete, every order sold by its callback"
+    },
+    {
+     "nilai": "1.0 s",
+     "label": "median, swap block to sale block (Base Sepolia clock)"
+    },
+    {
+     "nilai": "2.0 s",
+     "label": "worst of the series, same clock"
+    },
+    {
+     "nilai": "5.2 s",
+     "label": "median as a user waits, swap sent to sale seen"
+    }
+   ],
+   "kaki": [
+    "Source: docs/evidence/latency.md, with all three transaction hashes for every loop."
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Check one loop yourself",
+   "kriteria": "Evidence",
+   "poin": [
+    "Loop 1, stop-loss #2. Swap that crossed the level: 0x8a348616… on Base Sepolia.",
+    "Reaction 0x50b87ba2… on Lasna, then the callback that sold it: 0x412ff1f2… on Base Sepolia.",
+    "All 20 loops link their three transactions in docs/evidence/latency.md. Contracts are verified on Blockscout and Sourcify."
+   ],
+   "gambar": "../../../video/assets/callback.png",
+   "kapsyen": "The callback transaction on Base Sepolia Blockscout"
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Why it needs Reactive Omni",
+   "kriteria": "Reactive",
+   "poin": [
+    "Base Sepolia makes a block every 200 ms, so the delay that is left is the watcher.",
+    "Reactive Network carries the Sync log to Lasna and the callback back. No server to keep alive.",
+    "The reactive side reads only the V2 Sync event, so the same contract can watch any V2 pair."
+   ]
+  },
+  {
+   "jenis": "biasa",
+   "tajuk": "Limits, said plainly",
+   "kriteria": "Honesty",
+   "poin": [
+    "Testnets only, not audited. Do not point it at real funds.",
+    "Fast, not instant: the sale fills at the pool price when the callback lands; the minimum output protects the owner.",
+    "In 6 of 20 loops the public Lasna RPC showed the reactive tx after the sale, so we quote the loop whole.",
+    "Run it: bash scripts/gerbang-ujian.sh, no network, no keys."
+   ]
+  }
+ ]
+}

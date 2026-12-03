@@ -1,0 +1,13 @@
+/* Sekejap deck theme: the tokens the shared deck engine reads (same palette and type as the logo and the demo film). */
+@font-face { font-family: "Geist"; src: url("../video/assets/geist.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("../video/assets/geist-mono.woff2") format("woff2"); font-weight: 100 900; }
+:root {
+  --bg: #12261F;          /* deep green field, logo ground */
+  --ink: #F4F1EA;         /* paper */
+  --accent: #E8A23A;      /* amber, the moment the order fires */
+  --muted: #A9BFB3;       /* sage */
+  --line: #2F4C40;
+  --font-body: "Geist", sans-serif;
+  --font-display: "Geist", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+}

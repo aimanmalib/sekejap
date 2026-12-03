@@ -1,0 +1,38 @@
+[
+ {
+  "text": "Sekejap · Reactive Omni Buildathon\nSekejap\n\nStop-loss and take-profit orders for a Uniswap V2-style pool, fired on-chain by a reactive contract. No bot, no server, no keeper key.\n\nhttps://github.com/aimanmalib/sekejap\n\nTrack: Every Second Counts. Aiman Malib, Malaysia. Solo.",
+  "links": [
+   {
+    "href": "https://github.com/aimanmalib/sekejap",
+    "x": 128,
+    "y": 889.8125,
+    "w": 439,
+    "h": 33
+   }
+  ]
+ },
+ {
+  "text": "Sekejap · Reactive Omni Buildathon\nProblem\nA stop order is only as good as its watcher\nBetween the price crossing your level and the sale, someone has to notice and act.\nOn most chains that is an off-chain bot: it polls a node, decides, signs and sends.\nSlow, rate-limited, out of gas or offline, the order becomes a promise nobody keeps.\nStop-loss sells on the way down, take-profit on the way up; in between nothing happens",
+  "links": []
+ },
+ {
+  "text": "Sekejap · Reactive Omni Buildathon\nHow it works\nThe watcher moves on-chain\nSekejapPool on Base Sepolia emits the Uniswap V2 Sync event on every swap.\nSekejapReactive on Reactive Lasna follows Sync and keeps the nearest levels in state.\nA crossing emits one callback; StopBook re-checks the price and sells with a minimum output.\nSwap on Base Sepolia → reaction on Lasna → sale on Base Sepolia",
+  "links": []
+ },
+ {
+  "text": "Sekejap · Reactive Omni Buildathon\nEvery Second Counts\nMeasured on live testnets\n20/20\nloops complete, every order sold by its callback\n1.0 s\nmedian, swap block to sale block (Base Sepolia clock)\n2.0 s\nworst of the series, same clock\n5.2 s\nmedian as a user waits, swap sent to sale seen\n\nSource: docs/evidence/latency.md, with all three transaction hashes for every loop.",
+  "links": []
+ },
+ {
+  "text": "Sekejap · Reactive Omni Buildathon\nEvidence\nCheck one loop yourself\nLoop 1, stop-loss #2. Swap that crossed the level: 0x8a348616… on Base Sepolia.\nReaction 0x50b87ba2… on Lasna, then the callback that sold it: 0x412ff1f2… on Base Sepolia.\nAll 20 loops link their three transactions in docs/evidence/latency.md. Contracts are verified on Blockscout and Sourcify.\nThe callback transaction on Base Sepolia Blockscout",
+  "links": []
+ },
+ {
+  "text": "Sekejap · Reactive Omni Buildathon\nReactive\nWhy it needs Reactive Omni\nBase Sepolia makes a block every 200 ms, so the delay that is left is the watcher.\nReactive Network carries the Sync log to Lasna and the callback back. No server to keep alive.\nThe reactive side reads only the V2 Sync event, so the same contract can watch any V2 pair.",
+  "links": []
+ },
+ {
+  "text": "Sekejap · Reactive Omni Buildathon\nHonesty\nLimits, said plainly\nTestnets only, not audited. Do not point it at real funds.\nFast, not instant: the sale fills at the pool price when the callback lands; the minimum output protects the owner.\nIn 6 of 20 loops the public Lasna RPC showed the reactive tx after the sale, so we quote the loop whole.\nRun it: bash scripts/gerbang-ujian.sh, no network, no keys.",
+  "links": []
+ }
+]
