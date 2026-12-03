@@ -100,5 +100,23 @@
       "verifier_url": "https://base-sepolia.blockscout.com/api/",
       "link": "https://base-sepolia.blockscout.com/address/{address}?tab=contract"
     }
+  },
+  "submission": {
+    "_about": "Inputs for docs/hantar/BUIDL.md (scripts/buidl.py). Empty video_url = still pending; the owner uploads the video.",
+    "track": "Every Second Counts",
+    "repo_url": "https://github.com/aimanmalib/sekejap",
+    "video_url": "",
+    "template": "docs/hantar/buidl.template.md",
+    "out": "docs/hantar/BUIDL.md",
+    "deployments_dir": "deployments",
+    "hash_loops": 3,
+    "pending_mark": "⟨pending",
+    "contract_labels": {
+      "token0": "Test token SKA",
+      "token1": "Test token SKB",
+      "pool": "SekejapPool (V2-style pool)",
+      "book": "StopBook (orders + sweep)",
+      "reactive": "SekejapReactive"
+    }
   }
 }

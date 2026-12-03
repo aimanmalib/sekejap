@@ -19,7 +19,7 @@ def fmt_ms(v):
     return f"{v / 1000:.1f} s" if abs(v) >= 1000 else f"{v:.0f} ms"
 
 
-def _stats_table(stats, names, percentiles):
+def stats_table(stats, names, percentiles):
     cols = [f"p{p}" for p in percentiles] + ["max"]
     out = ["| Leg | " + " | ".join(cols) + " |", "|---|" + "---:|" * len(cols)]
     for n in names:
@@ -47,11 +47,11 @@ def render(evidence, cfg):
         return "\n".join(lines + ["No complete loop yet.", ""])
     lines += ["## Chain clocks (block timestamps)", "",
               "Each point's own block timestamp. Block timestamps are whole seconds, so each leg is exact to ±1 s.", ""]
-    lines += _stats_table(s["block_ms"], [n for n, *_ in BLOCK_LEGS], pcts)
+    lines += stats_table(s["block_ms"], [n for n, *_ in BLOCK_LEGS], pcts)
     lines += ["", "## Wall clock (what a user waits)", "",
               f"Milliseconds on the measuring machine when each point was first seen, polling every "
               f"{cfg['measure']['poll_interval_s']} s, so a leg can read up to one poll interval long.", ""]
-    lines += _stats_table(s["wall_ms"], [n for n, *_ in WALL_LEGS], pcts)
+    lines += stats_table(s["wall_ms"], [n for n, *_ in WALL_LEGS], pcts)
     lines += ["", "## Every loop", "",
               "| # | Order | Origin swap (Base Sepolia) | Reactive tx (Lasna) | Callback (Base Sepolia) | Chain clock | Wall clock |",
               "|---:|---|---|---|---|---:|---:|"]
