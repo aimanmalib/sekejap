@@ -44,6 +44,11 @@ class Pending(unittest.TestCase):
         self.assertNotRegex(measured.replace("±1 s", ""), r"\d+(\.\d)? s\b|\d+ ms\b")
         self.assertIn("⟨pending: deployments/ is empty", section(text, "Deployed contracts"))
 
+    def test_judge_path_waits_for_a_complete_loop(self):
+        judges = section(cli.build(self.cfg, self.root), "Judges in 2 minutes")
+        self.assertIn("⟨pending: no complete loop in docs/evidence/latency.json yet⟩", judges)
+        self.assertNotRegex(judges.replace("(30 s)", ""), r"\d+(\.\d)? s\b")
+
     def test_no_link_to_an_evidence_file_that_does_not_exist_yet(self):
         text = cli.build(self.cfg, self.root)
         self.assertNotIn(f"]({self.cfg['measure']['evidence_md']})", text)
@@ -109,6 +114,13 @@ class Live(unittest.TestCase):
         self.assertNotIn(tx("e"), hashes)
         self.assertIn(tx("f"), hashes)
 
+    def test_judge_path_links_the_first_complete_loop(self):
+        judges = section(self.text, "Judges in 2 minutes")
+        base_x = self.cfg["chains"]["base-sepolia"]["explorer_tx"]
+        self.assertIn(f"[swap on Base Sepolia]({base_x}{tx('f')})", judges)
+        self.assertNotIn(tx("e"), judges)  # loop 1 did not complete
+        self.assertIn("4 of 5 measured loops complete; median full loop\n3.0 s", judges)
+
     def test_check_passes_once_written(self):
         out = []
         self.assertEqual(cli.main([], self.root, out.append), 0)
@@ -116,6 +128,11 @@ class Live(unittest.TestCase):
 
 
 class Committed(unittest.TestCase):
+    def test_judge_section_sits_in_the_first_60_lines(self):
+        head = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()[:60]
+        self.assertIn("## Judges in 2 minutes", head)
+
+
     def test_readme_matches_its_blocks(self):
         cfg = load_config()
         self.assertEqual((ROOT / "README.md").read_text(encoding="utf-8"), cli.build(cfg),

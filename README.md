@@ -27,6 +27,22 @@ The track this entry targets is called «Every Second Counts», so the claim we 
 seconds from the swap that moves the price to the sale that protects the position. Sekejap measures every leg of
 that loop and publishes the raw timestamps and transaction hashes, not only a median.
 
+## Judges in 2 minutes
+
+<!-- sekejap:judges -->
+No wallet, no install, nothing to fund. 20 of 20 measured loops complete; median full loop
+1.0 s by Base Sepolia block timestamps, 5.2 s as a user waits it (swap sent → sale seen).
+
+1. **One loop on the explorers** (30 s): stop-loss order #2: [swap on Base Sepolia](https://base-sepolia.blockscout.com/tx/0x8a34861653c79c31370829e061907c7e1b4d16e28ed2ee50f592c6017eb6b79e) → [reactive tx on Lasna](https://lasna.reactscan.net/tx/0x50b87ba26d1fce8e45cbf373732df7450d492e31c49479ed010465f1e147cb17) → [sale on Base Sepolia](https://base-sepolia.blockscout.com/tx/0x412ff1f279a002af7378b37d2596d220e8b53b007d2dc0c75edf552490390755).
+2. **Every loop, raw** (30 s): [`docs/evidence/latency.md`](docs/evidence/latency.md) lists each loop's timestamps and three hashes, and its
+   summary table is computed from those records.
+3. **The two functions that close the loop** (30 s): `react` in [SekejapReactive.sol](src/SekejapReactive.sol) and
+   `sweep` in [StopBook.sol](src/StopBook.sol).
+4. **The judge deck** (30 s): problem, loop, numbers, [PDF](docs/hantar/sekejap-deck.pdf).
+
+With more time, `bash scripts/gerbang-ujian.sh` runs every test offline, without keys ([Run it](#run-it)).
+<!-- /sekejap:judges -->
+
 ## How it works
 
 <p align="center"><img src="docs/media/trigger.svg" width="840" alt="How an order triggers: a stop-loss sells when the pool price falls through its level, a take-profit sells when the price rises through its level; between the two nothing happens and nothing is billed"></p>

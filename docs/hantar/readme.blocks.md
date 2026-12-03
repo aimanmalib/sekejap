@@ -8,6 +8,20 @@ region of the same name. Edit the words here, not in the README. Every figure co
 <!-- sekejap:head -->
 {{head_links}}<!-- /sekejap:head -->
 
+<!-- sekejap:judges -->
+No wallet, no install, nothing to fund. {{loops_complete}} of {{loops_run}} measured loops complete; median full loop
+{{full_loop_block_p50}} by Base Sepolia block timestamps, {{full_loop_wall_p50}} as a user waits it (swap sent → sale seen).
+
+1. **One loop on the explorers** (30 s): {{judge_loop}}.
+2. **Every loop, raw** (30 s): {{evidence_link}} lists each loop's timestamps and three hashes, and its
+   summary table is computed from those records.
+3. **The two functions that close the loop** (30 s): `react` in [SekejapReactive.sol](src/SekejapReactive.sol) and
+   `sweep` in [StopBook.sol](src/StopBook.sol).
+4. **The judge deck** (30 s): problem, loop, numbers, [PDF](docs/hantar/sekejap-deck.pdf).
+
+With more time, `bash scripts/gerbang-ujian.sh` runs every test offline, without keys ([Run it](#run-it)).
+<!-- /sekejap:judges -->
+
 <!-- sekejap:measured -->
 {{loops_complete}} complete loops out of {{loops_run}} run on Base Sepolia and Reactive Lasna, each from the swap that
 moved the price through an order's level to the callback that sold it. Chain clock (block timestamps, exact to ±1 s):

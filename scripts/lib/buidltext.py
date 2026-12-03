@@ -47,6 +47,17 @@ def _hashes(cfg, evidence):
     return "\n".join(out).rstrip()
 
 
+def _judge_loop(cfg, evidence):
+    """The first complete loop as one line of three explorer links, for the judges' two-minute path."""
+    sub = cfg["submission"]
+    done = [lp for lp in (evidence or {}).get("loops", []) if complete(lp)]
+    if not done:
+        return pending(sub, "no complete loop in docs/evidence/latency.json yet")
+    lp, base_x, lasna_x = done[0], cfg["chains"]["base-sepolia"]["explorer_tx"], cfg["chains"]["lasna"]["explorer_tx"]
+    return (f"{lp['kind']} order #{lp['order_id']}: [swap on Base Sepolia]({base_x}{lp['origin']['tx']}) → "
+            f"[reactive tx on Lasna]({lasna_x}{lp['rvm']['tx']}) → [sale on Base Sepolia]({base_x}{lp['callback']['tx']})")
+
+
 def values(cfg, deployments, evidence):
     """Every placeholder's value. Missing sources give pending marks, never a guessed number."""
     sub, pcts = cfg["submission"], cfg["measure"]["percentiles"]
@@ -54,6 +65,7 @@ def values(cfg, deployments, evidence):
     v = {"track": sub["track"], "repo_url": sub["repo_url"],
          "video_url": sub["video_url"] or pending(sub, "the owner uploads the demo video"),
          "contracts": _contracts(cfg, deployments), "loop_hashes": _hashes(cfg, evidence),
+         "judge_loop": _judge_loop(cfg, evidence),
          "base_block": fmt_ms(cfg["chains"]["base-sepolia"]["block_seconds"] * 1000),
          "head_links": head_links(cfg, lambda what: pending(sub, what))}
     if s.get("complete"):
