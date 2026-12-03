@@ -2,7 +2,7 @@
 
 `scripts/readme.py` fills each region below with the same values as [BUIDL.md](BUIDL.md) and replaces the README
 region of the same name. Edit the words here, not in the README. Every figure comes from
-[`docs/evidence/latency.json`](../evidence/latency.json) and every address from [`deployments/`](../../deployments/);
+`docs/evidence/latency.json` and every address from `deployments/`;
 `python3 scripts/readme.py --check` fails while anything is still pending.
 
 <!-- sekejap:measured -->
@@ -13,7 +13,7 @@ moved the price through an order's level to the callback that sold it. Chain clo
 
 Full loop as a user waits it, from sending the swap to seeing the sale on the measuring machine: median
 {{full_loop_wall_p50}}, p95 {{full_loop_wall_p95}}. Every loop with its three transaction hashes:
-[`docs/evidence/latency.md`](docs/evidence/latency.md).
+{{evidence_link}}.
 <!-- /sekejap:measured -->
 
 <!-- sekejap:why-omni -->

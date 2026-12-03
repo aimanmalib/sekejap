@@ -55,6 +55,8 @@ def values(cfg, deployments, evidence):
          "contracts": _contracts(cfg, deployments), "loop_hashes": _hashes(cfg, evidence),
          "base_block": fmt_ms(cfg["chains"]["base-sepolia"]["block_seconds"] * 1000)}
     if s.get("complete"):
+        md = cfg["measure"]["evidence_md"]
+        v["evidence_link"] = f"[`{md}`]({md})"
         blk, wall = s["block_ms"]["origin_to_callback"], s["wall_ms"]["send_to_callback"]
         v.update(loops_complete=str(s["complete"]), loops_run=str(s["loops"]),
                  full_loop_block_p50=fmt_ms(blk["p50"]), full_loop_block_p95=fmt_ms(blk["p95"]),
@@ -65,6 +67,7 @@ def values(cfg, deployments, evidence):
                                                                      "origin_to_callback"], pcts)))
     else:
         miss = pending(sub, "scripts/measure.py has not run")
+        v["evidence_link"] = pending(sub, "scripts/measure.py writes the per-loop evidence file")
         for k in ("loops_complete", "loops_run", "full_loop_block_p50", "full_loop_block_p95", "full_loop_block_max",
                   "full_loop_wall_p50", "full_loop_wall_p95", "latency_table", "leg_origin_to_rvm_p50",
                   "leg_rvm_to_callback_p50"):

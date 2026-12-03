@@ -54,7 +54,7 @@ moved the price through an order's level to the callback that sold it. Chain clo
 
 Full loop as a user waits it, from sending the swap to seeing the sale on the measuring machine: median
 ⟨pending: scripts/measure.py has not run⟩, p95 ⟨pending: scripts/measure.py has not run⟩. Every loop with its three transaction hashes:
-[`docs/evidence/latency.md`](docs/evidence/latency.md).
+⟨pending: scripts/measure.py writes the per-loop evidence file⟩.
 <!-- /sekejap:measured -->
 
 ## Why it needs Reactive Omni

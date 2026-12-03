@@ -44,6 +44,11 @@ class Pending(unittest.TestCase):
         self.assertNotRegex(measured.replace("±1 s", ""), r"\d+(\.\d)? s\b|\d+ ms\b")
         self.assertIn("⟨pending: deployments/ is empty", section(text, "Deployed contracts"))
 
+    def test_no_link_to_an_evidence_file_that_does_not_exist_yet(self):
+        text = cli.build(self.cfg, self.root)
+        self.assertNotIn(f"]({self.cfg['measure']['evidence_md']})", text)
+        self.assertIn("⟨pending: scripts/measure.py writes the per-loop evidence file⟩", section(text, "Measured loop"))
+
     def test_check_fails_while_pending_and_writing_is_idempotent(self):
         out = []
         self.assertEqual(cli.main([], self.root, out.append), 0)
@@ -93,6 +98,8 @@ class Live(unittest.TestCase):
         why = section(self.text, "Why it needs Reactive Omni")
         self.assertIn("swap → reactive transaction 1.0 s, reactive transaction → sale 2.0 s, full\nloop 3.0 s", why)
         self.assertIn("a block every 200 ms", why)
+        md = self.cfg["measure"]["evidence_md"]
+        self.assertIn(f"[`{md}`]({md})", measured)
 
     def test_contracts_and_hashes_match_buidl(self):
         for addr in ADDR.values():
