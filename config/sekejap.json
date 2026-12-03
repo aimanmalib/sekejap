@@ -118,5 +118,20 @@
       "book": "StopBook (orders + sweep)",
       "reactive": "SekejapReactive"
     }
+  },
+  "video": {
+    "_about": "Inputs for scripts/video_script.py: the storyboard it reads, the files it writes, the film's length limit (the BUIDL rules allow under 3 min; we keep margin), the speaking rate used to check that each voice line fits before the next, and subtitle chunking for the shared pipeline.",
+    "storyboard": "video/storyboard.json",
+    "skrip": "video/skrip.json",
+    "filem": "video/filem.json",
+    "doc": "docs/hantar/SKRIP-VIDEO.md",
+    "max_s": 175,
+    "speech_words_per_s": 2.5,
+    "subtitles": {
+      "maks_perkataan": 6,
+      "tanpa": [
+        "tutup"
+      ]
+    }
   }
 }

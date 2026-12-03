@@ -4,27 +4,19 @@ evidence. `--check` writes nothing and exits 1 while any value is still pending 
 no video link) or BUIDL.md is out of date."""
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 
-from buidltext import pending_lines, render, values  # noqa: E402
+from buidltext import pending_lines, render  # noqa: E402
 from common import ROOT, load_config  # noqa: E402
-
-
-def _json(path):
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+from evidence import gather  # noqa: E402
 
 
 def build(cfg, root=ROOT):
-    sub = cfg["submission"]
-    dep_dir = root / sub["deployments_dir"]
-    deployments = {n: d for n in cfg["chains"] if (d := _json(dep_dir / f"{n}.json"))}
-    evidence = _json(root / cfg["measure"]["evidence_json"])
-    template = (root / sub["template"]).read_text(encoding="utf-8")
-    return render(template, values(cfg, deployments, evidence))
+    template = (root / cfg["submission"]["template"]).read_text(encoding="utf-8")
+    return render(template, gather(cfg, root))
 
 
 def main(argv=None, root=ROOT, out=print):
