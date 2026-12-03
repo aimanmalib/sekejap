@@ -1,0 +1,73 @@
+{
+ "started_utc": "2026-12-03T06:52:49.272Z",
+ "command": "python3 scripts/take.py",
+ "lines": [
+  {
+   "t": 0.0,
+   "text": "$ python3 scripts/take.py"
+  },
+  {
+   "t": 3.817,
+   "text": "placed stop-loss order 23: 0x01afbdef9e841bd7dfafa3a3b20090e19bc363c517365e70ef627093875d68a1"
+  },
+  {
+   "t": 6.674,
+   "text": "stop-loss order 23: push 0xbb8b952fae5054ac5a20d36c979426c9e7eaf80a8747f318c62c636412d2d7f8"
+  },
+  {
+   "t": 9.205,
+   "text": "Lasna reacted: 0x659ec6eea486db000e116c512936b10ee2bdb114cdf32f14085372e3f3aca90a"
+  },
+  {
+   "t": 10.011,
+   "text": "callback landed on Base Sepolia: 0xef737431a0f7671d21b94415210f6b2147a2c5d323a5f485f33b363c9b4053a0"
+  },
+  {
+   "t": 10.011,
+   "text": "rvm 0x659ec6eea486db000e116c512936b10ee2bdb114cdf32f14085372e3f3aca90a -> callback 0xef737431a0f7671d21b94415210f6b2147a2c5d323a5f485f33b363c9b4053a0 (executed)"
+  },
+  {
+   "t": 10.011,
+   "text": "sold. swap -> callback: 1.0 s by block time"
+  }
+ ],
+ "loop": {
+  "kind": "stop-loss",
+  "trigger": "613873864879868872",
+  "order_id": 23,
+  "place_tx": "0x01afbdef9e841bd7dfafa3a3b20090e19bc363c517365e70ef627093875d68a1",
+  "sent_ms": 1796280773939,
+  "origin": {
+   "tx": "0xbb8b952fae5054ac5a20d36c979426c9e7eaf80a8747f318c62c636412d2d7f8",
+   "block": 66794534,
+   "block_ts": 1796280775,
+   "seen_ms": 1796280775652
+  },
+  "rvm": {
+   "tx": "0x659ec6eea486db000e116c512936b10ee2bdb114cdf32f14085372e3f3aca90a",
+   "block": 9835475,
+   "block_ts": 1796280774,
+   "seen_ms": 1796280777739
+  },
+  "callback": {
+   "tx": "0xef737431a0f7671d21b94415210f6b2147a2c5d323a5f485f33b363c9b4053a0",
+   "block": 66794537,
+   "block_ts": 1796280776,
+   "seen_ms": 1796280779019,
+   "result": "executed"
+  },
+  "legs": {
+   "block_ms": {
+    "origin_to_rvm": -1000,
+    "rvm_to_callback": 2000,
+    "origin_to_callback": 1000
+   },
+   "wall_ms": {
+    "send_to_origin": 1713,
+    "origin_to_rvm": 2087,
+    "rvm_to_callback": 1280,
+    "send_to_callback": 5080
+   }
+  }
+ }
+}

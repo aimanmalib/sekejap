@@ -132,6 +132,11 @@
     "skrip": "video/skrip.json",
     "filem": "video/filem.json",
     "doc": "docs/hantar/SKRIP-VIDEO.md",
+    "take": "docs/evidence/take.json",
+    "assets": "video/assets",
+    "capture_settle_ms": 4000,
+    "code_excerpt": {"file": "src/StopBook.sol", "from": "function _execute", "lines": 17, "highlight": ["pool.price(", "_crossed(o, p)", "out < floor"]},
+    "capture_loading_texts": ["Fetching transaction data"],
     "max_s": 175,
     "speech_words_per_s": 2.5,
     "subtitles": {

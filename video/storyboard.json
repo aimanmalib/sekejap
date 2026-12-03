@@ -1,37 +1,163 @@
 {
-  "_about": "The demo film's words and timing. Edit here, then run python3 scripts/video_script.py: it writes video/skrip.json and video/filem.json (the shared video pipeline's inputs) and docs/hantar/SKRIP-VIDEO.md. {{placeholders}} are filled from docs/evidence/latency.json and deployments/, the same values as BUIDL.md. 'at' is when a voice line starts, in seconds from the start of the film.",
+  "_about": "The demo film's words and timing. Edit here, then run python3 scripts/video_script.py: it writes video/skrip.json and video/filem.json (the shared video pipeline's inputs) and docs/hantar/SKRIP-VIDEO.md. {{placeholders}} are filled from docs/evidence/latency.json and deployments/, the same values as BUIDL.md. On-screen data (the take, the bars, the explorer captures, the contract lines) comes from scripts/lib/filmdata.py. 'at' is when a voice line starts, in seconds from the start of the film.",
   "texts": {
     "tajuk": "Sekejap",
     "slogan": "Stop-loss and take-profit that fire in a moment, on-chain.",
     "url": "github.com/aimanmalib/sekejap",
-    "label_ai": "Voice: AI clone of the author's own voice."
+    "label_ai": "Voice: AI clone of the author's own voice.",
+    "take_at": "27",
+    "track": "Reactive Omni Buildathon, Every Second Counts",
+    "hook_stop": "your stop",
+    "hook_gap": "seconds between the cross and the sale",
+    "bot_head": "Today: a bot you run",
+    "bot_steps": "poll a node|read the price|sign|send",
+    "bot_off": "Bot offline. Nobody sells.",
+    "loop_head": "Sekejap: the watcher lives on-chain",
+    "loop_nodes": "SekejapPool|Base Sepolia|a swap emits Sync|SekejapReactive|Reactive Lasna|the price crossed a stop|StopBook.sweep|Base Sepolia|checks again, sells",
+    "loop_edges": "Sync|Callback",
+    "take_label": "Real time, no cuts",
+    "take_legs": "Order placed|Swap pushes the price|Lasna reacts|Callback sells",
+    "take_since": "since the command",
+    "take_block": "from swap to callback, by block time",
+    "shots_labels": "Swap|Reactive transaction|Callback that sold",
+    "fig_head": "{{loops_complete}} loops, all sold",
+    "fig_sub": "Median {{full_loop_block_p50}}, worst {{full_loop_block_max}} from swap to callback by block time.",
+    "fig_legend": "send to swap seen|to Lasna seen|to callback seen",
+    "fig_note": "Bars: this script's own clock, from sending the swap to seeing the callback over public RPC. Block time counts whole seconds.",
+    "guard_head": "The book checks again before it sells",
+    "cost_head": "No crossing, no callback",
+    "cost_rows": "Swap crosses a stop|Lasna reacts|callback sells the order|Swap crosses nothing|Lasna reacts|no callback, nothing spent on Base Sepolia",
+    "cost_src": "test_noCrossingMeansNoCallback, test/SekejapReactive.t.sol",
+    "fig_axis": "s"
   },
   "end_card": "Sekejap · github.com/aimanmalib/sekejap · Narration: AI clone of my own voice · Built with Claude Code · Reactive Omni Buildathon, Every Second Counts · testnet only",
   "scenes": [
-    {"id": "hook", "from": 0, "to": 9, "picture": "A price line falls through a stop level; a clock counts the seconds until the sale",
-     "lines": [{"id": "hook", "at": 0.4, "text": "A stop-loss is only as good as the seconds between the price crossing your level and the sale."}]},
-    {"id": "bot", "from": 9, "to": 18, "picture": "The usual setup: a bot polling a node, signing and sending; then the bot goes grey",
-     "lines": [{"id": "bot", "at": 9.3, "text": "Today a bot keeps that promise. It polls a node, signs and sends. Slow or offline, nobody sells."}]},
-    {"id": "sekejap", "from": 18, "to": 27, "picture": "The loop diagram (docs/media/loop.svg): Base Sepolia pool, Lasna reactive contract, callback",
-     "lines": [{"id": "sekejap", "at": 18.3, "text": "Sekejap moves the watcher on-chain. A reactive contract on Lasna watches a pool on Base Sepolia."}]},
-    {"id": "take", "from": 27, "to": 57, "picture": "The take, real time, no cuts: terminal running scripts/loop.py, the three legs as they land, UTC clock on top",
-     "source": "docs/evidence/latency.json (the take's loop)",
-     "lines": [{"id": "take_a", "at": 27.5, "text": "One command, in real time. I place a stop order below the price."},
-               {"id": "take_b", "at": 36, "text": "A swap pushes the price through it. Lasna sees the pool's Sync event and reacts."},
-               {"id": "take_c", "at": 47, "text": "The callback lands on Base Sepolia. The order is sold."}]},
-    {"id": "explorers", "from": 57, "to": 69, "picture": "Blockscout: the swap; Reactscan: the reactive transaction; Blockscout: the callback that sold",
-     "source": "docs/evidence/latency.md (every loop)",
-     "lines": [{"id": "explorers", "at": 57.3, "text": "Three transactions, one loop: the swap, the reactive transaction pointing back at it, and the callback that sold."}]},
-    {"id": "figures", "from": 69, "to": 80, "picture": "Measured results: one bar per loop, median and worst marked",
-     "source": "docs/evidence/latency.md (chain clocks)",
-     "lines": [{"id": "figures", "at": 69.3, "text": "{{loops_complete}} measured loops. Median full loop: {{full_loop_block_p50}} by block time. Worst: {{full_loop_block_max}}."}]},
-    {"id": "guard", "from": 80, "to": 89, "picture": "StopBook.sweep reading the pool price again, and an order that would fill below its minimum staying open",
-     "source": "test/StopBook.t.sol (test_notCrossedMeansNoSale, test_slippageFailureKeepsOrderOpen)",
-     "lines": [{"id": "guard", "at": 80.3, "text": "The book checks the price again on-chain. Below your minimum output, the order stays open."}]},
-    {"id": "cost", "from": 89, "to": 96, "picture": "A swap that crosses no level: a reaction, no callback",
-     "source": "test/SekejapReactive.t.sol (test_noCrossingMeansNoCallback)",
-     "lines": [{"id": "cost", "at": 89.3, "text": "No bot, no keeper key. A swap that crosses no level sends no callback."}]},
-    {"id": "tutup", "from": 96, "to": 103, "picture": "End card",
-     "lines": [{"id": "tutup", "at": 96.4, "text": "Sekejap. Sold in a moment."}]}
+    {
+      "id": "hook",
+      "from": 0,
+      "to": 9,
+      "picture": "A price line falls through a stop level; a clock counts the seconds until the sale",
+      "lines": [
+        {
+          "id": "hook",
+          "at": 0.4,
+          "text": "A stop-loss is only as good as the seconds between the price crossing your level and the sale."
+        }
+      ]
+    },
+    {
+      "id": "bot",
+      "from": 9,
+      "to": 18,
+      "picture": "The usual setup: a bot polling a node, signing and sending; then the bot goes grey",
+      "lines": [
+        {
+          "id": "bot",
+          "at": 9.3,
+          "text": "Today a bot keeps that promise. It polls a node, signs and sends. Slow or offline, nobody sells."
+        }
+      ]
+    },
+    {
+      "id": "sekejap",
+      "from": 18,
+      "to": 27,
+      "picture": "The loop diagram (docs/media/loop.svg): Base Sepolia pool, Lasna reactive contract, callback",
+      "lines": [
+        {
+          "id": "sekejap",
+          "at": 18.3,
+          "text": "Sekejap moves the watcher on-chain. A reactive contract on Lasna watches a pool on Base Sepolia."
+        }
+      ]
+    },
+    {
+      "id": "take",
+      "from": 27,
+      "to": 47,
+      "picture": "The take, real time, no cuts: terminal running scripts/take.py, each leg lit at the second it landed, UTC clock on top",
+      "source": "docs/evidence/take.json (the take, every line stamped)",
+      "lines": [
+        {
+          "id": "take_a",
+          "at": 27.5,
+          "text": "One command, in real time. It places a stop order below the price, then a swap pushes the price through it."
+        },
+        {
+          "id": "take_b",
+          "at": 36,
+          "text": "Lasna sees the pool's Sync event and reacts. The callback lands on Base Sepolia, and the order is sold."
+        }
+      ]
+    },
+    {
+      "id": "explorers",
+      "from": 47,
+      "to": 59,
+      "picture": "The take's three transactions on the explorers: the swap on Blockscout, the reactive transaction on Reactscan, the callback that sold on Blockscout",
+      "source": "docs/evidence/take.json; video/assets (scripts/capture_explorers.py)",
+      "lines": [
+        {
+          "id": "explorers",
+          "at": 47.3,
+          "text": "Three transactions, one loop: the swap, the reactive transaction pointing back at it, and the callback that sold."
+        }
+      ]
+    },
+    {
+      "id": "figures",
+      "from": 59,
+      "to": 70,
+      "picture": "Every measured loop as one bar, split into its three legs as the script saw them; block-time median and worst on top",
+      "source": "docs/evidence/latency.md (chain clocks)",
+      "lines": [
+        {
+          "id": "figures",
+          "at": 59.3,
+          "text": "{{loops_complete}} measured loops. Median full loop: {{full_loop_block_p50}} by block time. Worst: {{full_loop_block_max}}."
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "from": 70,
+      "to": 79,
+      "picture": "StopBook._execute from src/StopBook.sol: price read again, crossed check, minimum output",
+      "source": "src/StopBook.sol; test/StopBook.t.sol (test_notCrossedMeansNoSale, test_slippageFailureKeepsOrderOpen)",
+      "lines": [
+        {
+          "id": "guard",
+          "at": 70.3,
+          "text": "The book checks the price again on-chain. Below your minimum output, the order stays open."
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "from": 79,
+      "to": 86,
+      "picture": "A swap that crosses no level: a reaction, no callback",
+      "source": "test/SekejapReactive.t.sol (test_noCrossingMeansNoCallback)",
+      "lines": [
+        {
+          "id": "cost",
+          "at": 79.3,
+          "text": "No bot, no keeper key. A swap that crosses no level sends no callback."
+        }
+      ]
+    },
+    {
+      "id": "tutup",
+      "from": 86,
+      "to": 91,
+      "picture": "End card",
+      "lines": [
+        {
+          "id": "tutup",
+          "at": 86.4,
+          "text": "Sekejap. Sold in a moment."
+        }
+      ]
+    }
   ]
 }

@@ -48,6 +48,15 @@ class LiveLoop(unittest.TestCase):
         self.assertTrue(push_sig.startswith("swap(") and push_args[0] == "true")
         self.assertGreater(rec["callback"]["seen_ms"], rec["rvm"]["seen_ms"])
 
+    def test_each_leg_is_logged_when_seen(self):
+        # The film's take replays these lines at the second they were printed.
+        _, loop = make_loop(self.fx, self.cfg)
+        said = []
+        loop.run(stop_loss=True, log=said.append)
+        heads = [s.strip().split(":")[0] for s in said]
+        self.assertEqual(heads[:4], ["placed stop-loss order 7", "stop-loss order 7", "Lasna reacted",
+                                     "callback landed on Base Sepolia"])
+
     def test_take_profit_pushes_the_other_way(self):
         f, loop = make_loop(self.fx, self.cfg)
         rec = loop.run(stop_loss=False, log=lambda *_: None)

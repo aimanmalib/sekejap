@@ -11,8 +11,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 
 from buidltext import pending_lines  # noqa: E402
-from common import ROOT, load_config  # noqa: E402
+from common import ROOT, chain_pair, load_config  # noqa: E402
 from evidence import gather  # noqa: E402
+from filmdata import film_texts  # noqa: E402
 from videotext import check, filem, fill, markdown, skrip  # noqa: E402
 
 
@@ -25,9 +26,21 @@ def build(cfg, root=ROOT):
     vc = cfg["video"]
     board = json.loads((root / vc["storyboard"]).read_text(encoding="utf-8"))
     filled = fill(board, gather(cfg, root))
-    files = {root / vc["skrip"]: _dump(skrip(filled)), root / vc["filem"]: _dump(filem(filled, vc)),
+    files = {root / vc["skrip"]: _dump(skrip(filled)), root / vc["filem"]: _dump(filem(filled, vc, screen(cfg, root))),
              root / vc["doc"]: markdown(filled)}
     return files, check(filled, vc)
+
+
+def screen(cfg, root):
+    """On-screen data from the take and the measured run; None until both exist (the film cannot be built yet)."""
+    vc, paths = cfg["video"], [root / cfg["video"]["take"], root / cfg["measure"]["evidence_json"]]
+    if not all(p.exists() for p in paths):
+        return None
+    take, evidence = (json.loads(p.read_text(encoding="utf-8")) for p in paths)
+    ex = vc["code_excerpt"]
+    return film_texts(take, evidence, cfg["chains"], chain_pair(cfg),
+                      str(Path(vc["assets"]).relative_to(Path(vc["filem"]).parent)),
+                      (root / ex["file"]).read_text(encoding="utf-8"), ex)
 
 
 def main(argv=None, root=ROOT, out=print):

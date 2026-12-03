@@ -19,6 +19,9 @@ SIG = {
 }
 
 
+LEG_SEEN = {"rvm": "Lasna reacted", "callback": "callback landed on Base Sepolia"}
+
+
 class LoopError(Exception):
     pass
 
@@ -68,6 +71,7 @@ class Loop:
                                      ["true", o["kind"], cfg["orders"]["demo_amount"], o["trigger"],
                                       cfg["orders"]["default_slippage_bps"]])
         rec["order_id"], rec["place_tx"] = order_id(placed, self.a["book"], self.topic["placed"]), placed["transactionHash"]
+        log(f"  placed {rec['kind']} order {rec['order_id']}: {placed['transactionHash']}")
         # The reactive contract mirrors the order from OrderPlaced before it can trigger on the push.
         lasna_from = self.lasna.tip()
         rec["sent_ms"] = self.clock()
@@ -94,6 +98,7 @@ class Loop:
                     if found is not None:
                         hits[key] = found
                         rec[key] = point(chain, found, self.clock())
+                        log(f"  {LEG_SEEN[key]}: {found['transactionHash']}")
             return True if len(hits) == len(scans) else None
 
         if wait_for(poll_both, timeout, every, sleep=self.sleep) is None:

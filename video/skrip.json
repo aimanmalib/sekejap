@@ -15,15 +15,11 @@
   },
   {
    "id": "take_a",
-   "sari": "One command, in real time. I place a stop order below the price."
+   "sari": "One command, in real time. It places a stop order below the price, then a swap pushes the price through it."
   },
   {
    "id": "take_b",
-   "sari": "A swap pushes the price through it. Lasna sees the pool's Sync event and reacts."
-  },
-  {
-   "id": "take_c",
-   "sari": "The callback lands on Base Sepolia. The order is sold."
+   "sari": "Lasna sees the pool's Sync event and reacts. The callback lands on Base Sepolia, and the order is sold."
   },
   {
    "id": "explorers",
