@@ -1,0 +1,29 @@
+{
+  "_about": "Written by scripts/cards.py. tests/test_cards.py compares every sha256 with the files now.",
+  "from_commit": "5075b2d",
+  "inputs": {
+    "brand/deck.css": "f340c594236aca080c99b7618364ab8543dc1b692de47c9fd6e6a4a5b5c9c792",
+    "brand/logo.svg": "a60268792cdf8bdededf072af0ff7806b7de26dbd934c373117ef0ee566a5f5d",
+    "docs/evidence/latency.json": "8b5d02dde95c74079bc66cd78b043ee3a7764b6e23bb1bcf193faeb51ca6f184"
+  },
+  "cards": {
+    "youtube-thumbnail": {
+      "page": "docs/media/cards/youtube-thumbnail.html",
+      "sha256_page": "19deafaeca0e6a0a0937a3719d19cc615c951db0385cee306fb2b72917d53963",
+      "image": "docs/media/cards/youtube-thumbnail.jpg",
+      "sha256_image": "b5ab3cef5feacc80f704f58883b2bf9894234bb3a482bd5f2c814b7cd6fa67f9",
+      "bytes": 84261,
+      "width": 1280,
+      "height": 720
+    },
+    "social-preview": {
+      "page": "docs/media/cards/social-preview.html",
+      "sha256_page": "3605db40bbe080fb5701e053d93068d06dedc82cb990d8bf31ce793905a24fc2",
+      "image": "docs/media/cards/social-preview.png",
+      "sha256_image": "2eb04c11be4d7edfd8756683db35df7c4b9bb3d5f463955710580e9814710347",
+      "bytes": 62377,
+      "width": 1280,
+      "height": 640
+    }
+  }
+}

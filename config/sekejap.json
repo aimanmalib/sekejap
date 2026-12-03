@@ -180,5 +180,26 @@
         "README.ms.md"
       ]
     ]
+  },
+  "cards": {
+    "_about": "Inputs for scripts/cards.py: the YouTube thumbnail and the GitHub social preview, drawn with the brand/deck.css tokens from docs/evidence/latency.json. {name} placeholders take the same values as the BUIDL text. record = what was rendered from which inputs; tests/test_cards.py turns red when a card is stale.",
+    "dir": "docs/media/cards",
+    "record": "docs/media/cards/JANA.json",
+    "theme": "brand/deck.css",
+    "axis_seconds": 8,
+    "axis_step": 2,
+    "text": {
+      "name": "Sekejap",
+      "tagline": "Stop orders that fire in a moment.",
+      "figure": "Swap to sale: median {full_loop_wall_p50}, {loops_complete} of {loops_run} loops sold",
+      "axis_label": "One tick per measured loop, Base Sepolia to Reactive Lasna and back",
+      "median_label": "median {full_loop_wall_p50}",
+      "event": "Reactive Omni Buildathon",
+      "track": "Track: Every Second Counts"
+    },
+    "sizes": [
+      {"name": "youtube-thumbnail", "width": 1280, "height": 720, "type": "jpeg", "quality": 90, "max_bytes": 2000000},
+      {"name": "social-preview", "width": 1280, "height": 640, "type": "png", "max_bytes": 1000000}
+    ]
   }
 }
