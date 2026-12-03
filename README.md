@@ -114,10 +114,10 @@ Stop-loss order #4:
 
 ## Status
 
-Built during the Reactive Omni Buildathon. The contracts, the deployment script and the loop measurer are written and
-tested offline. The four sections above are filled by `scripts/readme.py` from `docs/evidence/` and `deployments/`,
-written by the scripts in this repository, so anyone can run them again. A «pending» mark means the live run has not
-produced that value yet; this README never quotes a number the evidence cannot reproduce.
+Built during the Reactive Omni Buildathon. The contracts are deployed on Base Sepolia and Reactive Lasna, and the
+measured series above ran against them. The four sections above are filled by `scripts/readme.py` from
+`docs/evidence/` and `deployments/`, written by the scripts in this repository, so anyone can run them again; this
+README never quotes a number the evidence cannot reproduce. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Run it
 
@@ -138,9 +138,9 @@ figures in this README ([decision 0007](docs/decisions/0007-readme-figures-from-
 
 ## Tests
 
-`scripts/gerbang-ujian.sh` is the one gate for local runs and CI. It checks shell syntax and Solidity formatting,
+`scripts/gerbang-ujian.sh` is the one gate for local runs and [CI](.github/workflows/ci.yml). It checks shell syntax and Solidity formatting,
 builds the contracts, runs the Foundry tests (fork tests excluded) and the Python tests, which pin the shape of the
-configuration and, as the scripts land, the latency statistics on known fixtures. It needs no network and no keys.
+configuration, the latency statistics on known fixtures and the generated README, form and film text. It needs no network and no keys.
 
 Every address, RPC endpoint and threshold lives in
 `config/sekejap.json`; scripts read it and contracts receive the values as constructor arguments.
@@ -165,9 +165,12 @@ The design follows the public stop-order demos in
 ## AI disclosure
 
 An AI coding agent (Claude Code) wrote the contracts, tests, scripts and this README under rules I set, and I review
-what it builds before anything is submitted. The wallets are mine. Every measured number will come from scripts in
-this repository that read the chain.
+what it builds before anything is submitted. The wallets are mine. Every measured number comes from scripts in this
+repository that read the chain.
 
 ## Licence
 
 [MIT](LICENSE) © 2026 Muhammad Aiman.
+
+Contributions: [CONTRIBUTING.md](CONTRIBUTING.md) · security reports: [SECURITY.md](SECURITY.md) ·
+[code of conduct](.github/CODE_OF_CONDUCT.md).
