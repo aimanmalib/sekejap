@@ -112,6 +112,7 @@
     "track": "Every Second Counts",
     "repo_url": "https://github.com/aimanmalib/sekejap",
     "video_url": "",
+    "video_seconds": null,
     "template": "docs/hantar/buidl.template.md",
     "out": "docs/hantar/BUIDL.md",
     "deployments_dir": "deployments",
@@ -141,8 +142,34 @@
     }
   },
   "readme": {
-    "_about": "Inputs for scripts/readme.py: the template holding each generated README block, and the README whose matching <!-- sekejap:NAME --> regions it fills. Words outside the regions are written by hand.",
+    "_about": "Inputs for scripts/readme.py: the template holding each generated README block, and the README whose matching <!-- sekejap:NAME --> regions it fills. Words outside the regions are written by hand. head_links = the README head row after the demo video link (label, href); submission.video_url + video_seconds open that row once the video is uploaded.",
     "template": "docs/hantar/readme.blocks.md",
-    "out": "README.md"
+    "out": "README.md",
+    "head_links": [
+      [
+        "How it works",
+        "#how-it-works"
+      ],
+      [
+        "Measured loop",
+        "#measured-loop"
+      ],
+      [
+        "Run it",
+        "#run-it"
+      ],
+      [
+        "Limits",
+        "#limits"
+      ],
+      [
+        "Decisions",
+        "docs/decisions/"
+      ],
+      [
+        "Bahasa Melayu",
+        "README.ms.md"
+      ]
+    ]
   }
 }

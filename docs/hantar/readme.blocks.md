@@ -5,6 +5,9 @@ region of the same name. Edit the words here, not in the README. Every figure co
 `docs/evidence/latency.json` and every address from `deployments/`;
 `python3 scripts/readme.py --check` fails while anything is still pending.
 
+<!-- sekejap:head -->
+{{head_links}}<!-- /sekejap:head -->
+
 <!-- sekejap:measured -->
 {{loops_complete}} complete loops out of {{loops_run}} run on Base Sepolia and Reactive Lasna, each from the swap that
 moved the price through an order's level to the callback that sold it. Chain clock (block timestamps, exact to ±1 s):

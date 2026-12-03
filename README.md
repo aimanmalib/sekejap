@@ -5,7 +5,11 @@
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f2b84b" alt="Licence: MIT"></a> <img src="https://img.shields.io/badge/network-testnet%20only-3a4a60" alt="Testnet only"></p>
 
 <p align="center"><b>Stop orders that fire in a moment.</b> · <i>Pesanan henti yang tercetus sekejap.</i><br>
-<a href="#how-it-works">How it works</a> · <a href="#measured-loop">Measured loop</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="docs/decisions/">Decisions</a> · <a href="README.ms.md">Bahasa Melayu</a> · Built in Malaysia by Aiman Malib · Sasa Teguh</p>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
+
+<!-- sekejap:head -->
+<p align="center"><a href="#how-it-works">How it works</a> · <a href="#measured-loop">Measured loop</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="docs/decisions/">Decisions</a> · <a href="README.ms.md">Bahasa Melayu</a></p>
+<!-- /sekejap:head -->
 
 <p align="center"><img src="docs/media/loop.svg" width="840" alt="The Sekejap loop: a swap on Base Sepolia emits Sync, the reactive contract on Lasna sees the price cross a stop, and a callback sells the order on Base Sepolia"></p>
 
