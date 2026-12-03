@@ -50,7 +50,7 @@
   },
   "orders": {
     "max_per_sweep": 8,
-    "default_slippage_bps": 100,
+    "default_slippage_bps": 500,
     "demo_amount": "1000000000000000000000",
     "demo_stop_offset_bps": 200,
     "demo_push_bps": 400
