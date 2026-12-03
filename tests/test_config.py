@@ -67,6 +67,10 @@ class ConfigShape(unittest.TestCase):
         o = self.cfg["orders"]
         self.assertTrue(0 < o["default_slippage_bps"] < 10_000)
         self.assertGreaterEqual(o["max_per_sweep"], 1)
+        # The reactive contract mirrors at most max_watched orders and batches max_per_sweep per callback.
+        self.assertGreaterEqual(o["max_watched"], o["max_per_sweep"])
+        self.assertLess(o["max_watched"], 2**32)
+        self.assertGreater(o["retry_after_s"], 0)
         self.assertTrue(0 < self.cfg["pool"]["fee_bps"] < 10_000)
 
 
