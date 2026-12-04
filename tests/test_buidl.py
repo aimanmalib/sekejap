@@ -56,6 +56,9 @@ def live_inputs(cfg):
 class Pending(unittest.TestCase):
     def setUp(self):
         self.cfg = load_config()
+        # "Nothing live" = no video either, whatever the live config holds now.
+        self.cfg["submission"]["video_url"] = ""
+        self.cfg["submission"]["video_seconds"] = None
         self.root = make_root(self.cfg)
         self.addCleanup(shutil.rmtree, self.root)
 

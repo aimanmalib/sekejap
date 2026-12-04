@@ -18,7 +18,7 @@ A stop-loss is only as good as the seconds between the price crossing your level
 
 ## Links
 
-- Demo video: ⟨pending: the owner uploads the demo video⟩
+- Demo video: https://github.com/aimanmalib/sekejap/releases/download/v1.0.0/sekejap-demo.mp4
 - Source: https://github.com/aimanmalib/sekejap
 
 ## Description
