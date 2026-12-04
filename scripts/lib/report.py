@@ -28,13 +28,18 @@ def stats_table(stats, names, percentiles):
     return out
 
 
+def clock_skew_ms(block):
+    """How far before its Base Sepolia origin a Lasna block was stamped, at most (0 when the clocks never cross)."""
+    return max(0, -min(block[n]["min"] for n in ("origin_to_rvm", "rvm_to_callback")))
+
+
 def skew_note(block):
     """Lasna and Base Sepolia stamp blocks with their own clocks. When a cross-chain leg reads negative, say so and
     point at the leg that uses one clock on both ends, instead of letting a 0 ms median pass as a measurement."""
-    low = min(block[n]["min"] for n in ("origin_to_rvm", "rvm_to_callback"))
-    if low >= 0:
+    skew = clock_skew_ms(block)
+    if not skew:
         return []
-    return ["", f"Cross-chain rows compare two clocks: a Lasna block was stamped up to {fmt_ms(-low)} *before* the "
+    return ["", f"Cross-chain rows compare two clocks: a Lasna block was stamped up to {fmt_ms(skew)} *before* the "
             "Base Sepolia block it reacted to, which is impossible in real time, so those two rows carry that much "
             "clock offset. The full-loop row starts and ends on Base Sepolia, one clock, and has no offset."]
 

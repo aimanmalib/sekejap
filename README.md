@@ -180,8 +180,8 @@ The design follows the public stop-order demos in
 
 ## AI disclosure
 
-An AI coding agent (Claude Code) wrote the contracts, tests, scripts and this README under rules I set, and I review
-what it builds before anything is submitted. The wallets are mine. Every measured number comes from scripts in this
+An AI coding agent (Claude Code) wrote the contracts, tests, scripts and this README under rules I set. The wallets are
+mine. Every measured number comes from scripts in this
 repository that read the chain.
 
 ## Licence

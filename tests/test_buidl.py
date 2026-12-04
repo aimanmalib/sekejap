@@ -130,3 +130,21 @@ class Committed(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_vision_fits_the_form_and_the_judge_sections_are_there(self):
+        cfg = load_config()
+        text = (ROOT / cfg["submission"]["out"]).read_text(encoding="utf-8")
+        vision = text.split("## Vision\n")[1].split("\n## ")[0].strip()
+        self.assertLessEqual(len(vision), cfg["submission"]["vision_max_chars"])
+        for head in ("## What the measuring showed", "## What already exists", "## Form questions"):
+            self.assertIn(head, text)
+        self.assertEqual(text.split("## Form questions")[1].count("\n### "), 4)
+        self.assertNotIn("pressed Submit", text)
+
+
+class ClockSkew(unittest.TestCase):
+    def test_largest_negative_cross_chain_leg(self):
+        from report import clock_skew_ms
+        legs = {"origin_to_rvm": {"min": -2000}, "rvm_to_callback": {"min": -500}}
+        self.assertEqual(clock_skew_ms(legs), 2000)
+        self.assertEqual(clock_skew_ms({"origin_to_rvm": {"min": 0}, "rvm_to_callback": {"min": 1000}}), 0)

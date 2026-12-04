@@ -9,7 +9,7 @@ import re
 
 from headlinks import head_links
 from legs import complete
-from report import fmt_ms, rvm_seen_late, skew_note, stats_table
+from report import clock_skew_ms, fmt_ms, rvm_seen_late, skew_note, stats_table
 
 PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
 
@@ -76,6 +76,7 @@ def values(cfg, deployments, evidence):
                  full_loop_block_p50=fmt_ms(blk["p50"]), full_loop_block_p95=fmt_ms(blk["p95"]),
                  full_loop_block_max=fmt_ms(blk["max"]), full_loop_wall_p50=fmt_ms(wall["p50"]),
                  full_loop_wall_p95=fmt_ms(wall["p95"]), rvm_seen_late=f"{rvm_seen_late(evidence['loops'])} of {s['complete']} loops",
+                 clock_skew=fmt_ms(clock_skew_ms(s["block_ms"])),
                  latency_table="\n".join(stats_table(s["block_ms"], ["origin_to_rvm", "rvm_to_callback",
                                                                      "origin_to_callback"], pcts)
                                           + skew_note(s["block_ms"])))
@@ -83,7 +84,7 @@ def values(cfg, deployments, evidence):
         miss = pending(sub, "scripts/measure.py has not run")
         v["evidence_link"] = pending(sub, "scripts/measure.py writes the per-loop evidence file")
         for k in ("loops_complete", "loops_run", "full_loop_block_p50", "full_loop_block_p95", "full_loop_block_max",
-                  "full_loop_wall_p50", "full_loop_wall_p95", "latency_table", "rvm_seen_late"):
+                  "full_loop_wall_p50", "full_loop_wall_p95", "latency_table", "rvm_seen_late", "clock_skew"):
             v[k] = miss
     return v
 

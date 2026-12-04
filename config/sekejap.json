@@ -117,6 +117,7 @@
     "out": "docs/hantar/BUIDL.md",
     "deployments_dir": "deployments",
     "hash_loops": 3,
+    "vision_max_chars": 256,
     "pending_mark": "⟨pending",
     "contract_labels": {
       "token0": "Test token SKA",

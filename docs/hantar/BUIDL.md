@@ -14,7 +14,7 @@ Every Second Counts
 
 ## Vision
 
-A stop-loss is only as good as the seconds between the price crossing your level and the sale. Sekejap moves the watcher on-chain: a reactive contract on Reactive Lasna sees every swap on a Base Sepolia pool and sells the order by callback. No bot, no keeper key. Median full loop: 1.0 s by block timestamps.
+A stop-loss is only as good as the seconds between the price crossing your level and the sale. Sekejap puts the watcher on-chain: a reactive contract sees the swap and sells by callback. Median full loop: 1.0 s by block timestamps. No bot.
 
 ## Links
 
@@ -39,6 +39,18 @@ You place an order in the StopBook contract with a price level and a minimum out
 - Full loop as a user waits it, from sending the swap to seeing the sale: median 5.2 s, p95 6.7 s.
 - Every leg of every loop, with its three transaction hashes, is in `docs/evidence/latency.md`. `scripts/measure.py` runs the series again.
 
+## What the measuring showed
+
+Two things showed up only on the live chains.
+
+Lasna keeps its own clock. A Lasna block was stamped up to 2.0 s before the Base Sepolia block it reacted to, which cannot happen in real time. So the headline number is the whole loop on one clock: swap block to sale block, both on Base Sepolia.
+
+In 6 of 20 loops the public Lasna RPC showed the reactive transaction only after the sale was already on Base Sepolia. So the Lasna leg is reported, but the claim rests on the whole loop.
+
+## What already exists
+
+Reactive publishes a stop-order demo in [reactive-smart-contract-demos](https://github.com/Reactive-Network/reactive-smart-contract-demos). The design follows that demo, with no code copied. What Sekejap adds is on the Base Sepolia side: the StopBook checks the pool price again before it sells, an order that would fill below its minimum output stays open, and a sweep handles a bounded number of orders so it always fits in one callback. The numbers above are for Sekejap only.
+
 ## Why it needs Reactive
 
 Without Reactive this is a bot that polls a node, decides, signs and sends. If it is slow, rate-limited or offline, the stop is a promise nobody keeps. With Reactive, the trigger is the pool's own event, filtered to one address, and the sale is a callback. A swap that crosses no level costs nothing beyond the reaction.
@@ -49,7 +61,7 @@ Testnet only, not audited. The pool is a small test pool with two test tokens, s
 
 ## AI disclosure
 
-An AI coding agent (Claude Code) wrote the contracts, tests, scripts, README and this text under rules I set. The wallets are mine, and I read what it built before I pressed Submit. Every number comes from scripts in the repo that read the chain.
+An AI coding agent (Claude Code) wrote the contracts, tests, scripts, README and this text under rules I set. The wallets are mine. Every number comes from scripts in the repo that read the chain.
 <!-- description end -->
 
 ## Deployed contracts
@@ -88,3 +100,21 @@ Stop-loss order #4:
 | Full loop: swap → callback | 0 ms | 1.0 s | 2.0 s | 2.0 s |
 
 Cross-chain rows compare two clocks: a Lasna block was stamped up to 2.0 s *before* the Base Sepolia block it reacted to, which is impossible in real time, so those two rows carry that much clock offset. The full-loop row starts and ends on Base Sepolia, one clock, and has no offset.
+
+## Form questions
+
+### For Every Second Counts: what full-loop latency did you measure, and how?
+
+20 loops out of 20. From the block of the swap that moved the price to the block of the callback that sold the order, both on Base Sepolia: median 1.0 s, p95 2.0 s, worst 2.0 s, by block timestamps. From sending the swap to seeing the sale on the measuring machine: median 5.2 s, p95 6.7 s. `scripts/measure.py` runs each loop and records four timestamps: swap sent, `Sync` mined on Base Sepolia, reactive transaction on Lasna, callback mined on Base Sepolia. Every loop and its three hashes are in `docs/evidence/latency.md`.
+
+### Was this your first time building with Reactive? Your first smart contract?
+
+No. Pelita, my entry in Set It and Forget It, was my first reactive contract. I am not a developer. An AI agent writes my contracts.
+
+### What was the hardest part of building with Reactive?
+
+Timing a loop that crosses two chains. Lasna and Base Sepolia do not share a clock, and in 6 of 20 loops the public Lasna RPC showed the reactive transaction only after the callback it caused had already landed. So the headline number is the loop from Base Sepolia block to Base Sepolia block.
+
+### How did you hear about the buildathon?
+
+The DoraHacks listing.
