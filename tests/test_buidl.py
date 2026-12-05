@@ -59,6 +59,7 @@ class Pending(unittest.TestCase):
         # "Nothing live" = no video either, whatever the live config holds now.
         self.cfg["submission"]["video_url"] = ""
         self.cfg["submission"]["video_seconds"] = None
+        self.cfg["submission"]["youtube_url"] = ""
         self.root = make_root(self.cfg)
         self.addCleanup(shutil.rmtree, self.root)
 

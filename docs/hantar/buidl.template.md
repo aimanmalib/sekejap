@@ -18,7 +18,7 @@ A stop-loss is only as good as the seconds between the price crossing your level
 
 ## Links
 
-- Demo video: {{video_url}}
+{{video_links}}
 - Source: {{repo_url}}
 
 ## Description

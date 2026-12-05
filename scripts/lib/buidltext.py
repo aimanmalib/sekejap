@@ -7,7 +7,7 @@ source does not exist yet becomes a visible pending mark, so a draft can be read
 
 import re
 
-from headlinks import head_links
+from headlinks import head_links, video_links
 from legs import complete
 from report import clock_skew_ms, fmt_ms, rvm_seen_late, skew_note, stats_table
 
@@ -64,6 +64,7 @@ def values(cfg, deployments, evidence):
     s = (evidence or {}).get("summary") or {}
     v = {"track": sub["track"], "repo_url": sub["repo_url"],
          "video_url": sub["video_url"] or pending(sub, "the owner uploads the demo video"),
+         "video_links": video_links(sub, pending(sub, "the owner uploads the demo video")),
          "contracts": _contracts(cfg, deployments), "loop_hashes": _hashes(cfg, evidence),
          "judge_loop": _judge_loop(cfg, evidence),
          "base_block": fmt_ms(cfg["chains"]["base-sepolia"]["block_seconds"] * 1000),

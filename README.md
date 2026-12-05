@@ -8,7 +8,9 @@
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a></p>
 
 <!-- sekejap:head -->
-<p align="center">▶︎ <a href="https://github.com/aimanmalib/sekejap/releases/download/v1.0.0/sekejap-demo.mp4"><b>demo video, 91 s</b></a> · <a href="#how-it-works">How it works</a> · <a href="#measured-loop">Measured loop</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="docs/hantar/sekejap-deck.pdf">Judge deck (PDF)</a> · <a href="docs/decisions/">Decisions</a> · <a href="README.ms.md">Bahasa Melayu</a></p>
+<p align="center">▶︎ <a href="https://youtu.be/ISTUlPnQxDk"><b>demo video, 91 s</b></a> (<a href="https://github.com/aimanmalib/sekejap/releases/download/v1.0.0/sekejap-demo.mp4">MP4</a>) · <a href="#how-it-works">How it works</a> · <a href="#measured-loop">Measured loop</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a> · <a href="docs/hantar/sekejap-deck.pdf">Judge deck (PDF)</a> · <a href="docs/decisions/">Decisions</a> · <a href="README.ms.md">Bahasa Melayu</a></p>
+
+<p align="center"><a href="https://youtu.be/ISTUlPnQxDk"><img src="https://i.ytimg.com/vi/ISTUlPnQxDk/maxresdefault.jpg" width="640" alt="Sekejap demo video"></a></p>
 <!-- /sekejap:head -->
 
 <p align="center"><img src="docs/media/loop.svg" width="840" alt="The Sekejap loop: a swap on Base Sepolia emits Sync, the reactive contract on Lasna sees the price cross a stop, and a callback sells the order on Base Sepolia"></p>
